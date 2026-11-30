@@ -1,0 +1,25 @@
+name: Production checks
+on:
+  pull_request:
+    paths:
+      - 'production/**'
+      - '.github/workflows/production.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: production/package-lock.json
+      - run: npm ci --include=optional
+      - run: npm run typecheck
+      - run: npm test --if-present
+      - run: npm run build
