@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { spawnSync } from 'node:child_process';
 import { snapshotUpsert } from '../db/snapshot-sql.ts';
-for(const provider of ['vegetation'])test(`SQLite ${provider} merge retains disjoint history and updates overlapping dates`,()=>{
+for(const provider of ['vegetation','earth_engine'])test(`SQLite ${provider} merge retains disjoint history and updates overlapping dates`,()=>{
  const code=`import json,sqlite3,sys
 c=sqlite3.connect(':memory:')
 c.execute('CREATE TABLE snapshots (id TEXT,region_id TEXT,scope TEXT,provider TEXT,payload TEXT,fetched_at TEXT,UNIQUE(region_id,scope,provider))')

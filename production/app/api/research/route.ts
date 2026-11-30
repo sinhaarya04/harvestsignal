@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { getBundle, getRegion, saveFailure, saveSnapshot } from '@/db/intelligence';
 import { PRIMARY_REGION_ID, REGION_IDS, csvText, dateISO, shiftDate, today } from '@/lib/intelligence/domain';
 import { fetchVegetation, fetchWeather } from '@/lib/intelligence/providers';
+import { earthEngineRows } from '@/lib/intelligence/earth-engine';
 export const dynamic='force-dynamic';
 const regionId=z.enum(REGION_IDS);
 const schema=z.discriminatedUnion('action',[
@@ -10,6 +11,7 @@ const schema=z.discriminatedUnion('action',[
 const json=(data:unknown,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
 export async function GET(request:Request){try{
   const url=new URL(request.url),id=regionId.parse(url.searchParams.get('region')??PRIMARY_REGION_ID),bundle=await getBundle(id);
+  if(url.searchParams.get('export')==='earth-engine')return new Response(csvText(bundle.earthEngine?earthEngineRows(bundle.region,bundle.earthEngine):[]),{headers:{'Content-Type':'text/csv;charset=utf-8','Content-Disposition':`attachment; filename="${id}-earth-engine-monthly.csv"`,'Cache-Control':'no-store'}});
   if(url.searchParams.get('export')==='prices')return new Response(csvText(bundle.prices.map(p=>({...p,market:bundle.region.name,commodity:bundle.region.commodity,variety:bundle.region.variety,unit:'INR/quintal'}))),{headers:{'Content-Type':'text/csv;charset=utf-8','Content-Disposition':`attachment; filename="${id}-prices.csv"`,'Cache-Control':'no-store'}});
   return json(bundle);
 }catch(e){return json({error:e instanceof Error?e.message:'Unable to load research workspace.'},400);}}

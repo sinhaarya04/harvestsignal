@@ -1,0 +1,25 @@
+{
+  "round_date": "2026-10-12",
+  "status": "full_export_validated",
+  "sample_months": 2,
+  "sample_region": "gulabbagh",
+  "sample_input_sha256": "43d2d3420f6ab04c45d8ebc1939648c7e4b82c9e9a3fc555e756c65978e471ba",
+  "planned_completed_months_per_region": 69,
+  "planned_total_rows": 207,
+  "full_export_status": "completed_downloaded_validated",
+  "full_export_file": "HarvestSignal_Sentinel2_Monthly_V2_20261013.csv",
+  "full_input_sha256": "0f7b111781bf03cdd7c8a46caafe72fc5cd32cd238212338e57825c1cb82de37",
+  "extractor_sha256": "311fde628c0827ce677279123a60e8bdfc6472dadfb0177b609cff742a0ffd4c",
+  "months_per_region": 69,
+  "total_rows": 207,
+  "first_month": "2021-01-01",
+  "last_month_end": "2026-09-30",
+  "usable_months_at_50_percent": {
+    "gulabbagh": 68,
+    "bikramganj": 68,
+    "bihar-sharif": 68
+  },
+  "batch_compute_eecu_seconds": 3.3522,
+  "runtime_seconds": 31,
+  "exported_at": "2026-10-13T00:56:48.547Z"
+}
