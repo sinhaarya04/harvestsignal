@@ -1,6 +1,7 @@
 import { z } from 'zod';
-import { getBundle, getRegion, runtimeSecrets, saveFailure, saveForecast, savePrices, saveSnapshot, updateRegion } from '@/db/intelligence';
-import { PRIMARY_REGION_ID, REGION_IDS, csvText, featureRows, forecastPrices, parsePriceRows } from '@/lib/intelligence/domain';
+import { db, getBundle, getRegion, runtimeSecrets, saveFailure, saveForecast, savePrices, saveSnapshot, updateRegion } from '@/db/intelligence';
+import { PRIMARY_REGION_ID, REGION_IDS, csvText, featureRows, forecastPrices, parsePriceRows, scopeFor } from '@/lib/intelligence/domain';
+import { indiaWeatherDay, readWeatherCapture } from '@/db/weather-vintage';
 import { refreshMandi } from '@/db/mandi-watch';
 import { ACTIVE_REGION_IDS } from '@/lib/intelligence/domain';
 import { fetchMarket, fetchSentinel, fetchVegetation, fetchWeather } from '@/lib/intelligence/providers';
@@ -14,7 +15,16 @@ const schema=z.discriminatedUnion('action',[
 ]);
 function json(data:unknown,status=200){return Response.json(data,{status,headers:{'Cache-Control':'no-store'}});}
 export async function GET(request:Request){try{
-  const url=new URL(request.url),id=regionId.parse(url.searchParams.get('region')??PRIMARY_REGION_ID);const bundle=await getBundle(id);
+  const url=new URL(request.url),id=regionId.parse(url.searchParams.get('region')??PRIMARY_REGION_ID);
+  if(url.searchParams.get('export')==='weather-as-of'){
+    const raw=url.searchParams.get('asOf')??new Date().toISOString();
+    const instant=z.string().datetime({offset:true}).safeParse(raw);
+    if(!instant.success||!Number.isFinite(Date.parse(raw)))return json({error:'Provide an ISO timestamp including a timezone.'},400);
+    const region=await getRegion(id),asOf=new Date(raw).toISOString();
+    const capture=await readWeatherCapture(db(),id,scopeFor(region),asOf);
+    return json({region:id,scope:scopeFor(region),asOf,capture});
+  }
+  const bundle=await getBundle(id);
   if(url.searchParams.get('export')==='features'){const rows=featureRows(bundle.weeks,bundle.weather?.points??[],bundle.vegetation?.points??[],bundle.earthEngine?.points??[]);return new Response(csvText(rows),{headers:{'Content-Type':'text/csv;charset=utf-8','Content-Disposition':`attachment; filename="${id}-retrospective-features.csv"`,'Cache-Control':'no-store'}});}
   return json(bundle);
 }catch(e){return json({error:e instanceof Error?e.message:'Unable to load data.'},400);}}
@@ -28,7 +38,11 @@ export async function POST(request:Request){
     if(input.action==='forecast'){const bundle=await getBundle(region.id);const forecast=await saveForecast(region,forecastPrices(bundle.prices));return json({ok:true,forecast});}
     try {
       const prior=await getBundle(region.id);const cached=input.provider==='vegetation'?prior.vegetation:input.provider==='sentinel'?prior.sentinel:input.provider==='weather'?prior.weather:null;
-      if(cached&&(input.provider!=='vegetation'||('version' in cached&&cached.version===2))&&Date.now()-Date.parse(cached.provenance.fetchedAt)<15*60*1000)return json({ok:true,cached:true});
+      if(cached&&(input.provider!=='vegetation'||('version' in cached&&cached.version===2))&&Date.now()-Date.parse(cached.provenance.fetchedAt)<15*60*1000){
+        if(input.provider!=='weather')return json({ok:true,cached:true});
+        const now=new Date().toISOString(),capture=await readWeatherCapture(db(),region.id,scopeFor(region),now);
+        if(capture?.collectionDayIndia===indiaWeatherDay(now))return json({ok:true,cached:true});
+      }
       if(input.provider==='market'){
         if(ACTIVE_REGION_IDS.includes(region.id)) {
           if(region.variety!=='Super Ponni')return json({error:'Select Super Ponni to check the pilot mandi series.'},409);
@@ -41,7 +55,7 @@ export async function POST(request:Request){
         const rows=parsePriceRows(csv,'data.gov.in · Agmarknet current-day feed · https://www.data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi',region);await savePrices(region,rows);return json({ok:true,count:rows.length});
       }
       const payload=input.provider==='vegetation'?await fetchVegetation(region):input.provider==='sentinel'?await fetchSentinel(region):await fetchWeather(region);
-      const count='points' in payload?payload.points.length:payload.scenes.length;await saveSnapshot(region,input.provider,payload,count);return json({ok:true,count});
+      const count='points' in payload?payload.points.length:payload.scenes.length;await saveSnapshot(region,input.provider,payload,count,'routine-sync');return json({ok:true,count});
     }catch(e){const error=e instanceof Error?e.message:'The provider request failed.';await saveFailure(region.id,input.provider,error);return json({error},502);}
   }catch(e){return json({error:e instanceof z.ZodError?e.issues.map(i=>`${i.path.join('.')}: ${i.message}`).join('; '):e instanceof Error?e.message:'Request failed.'},400);}
 }
