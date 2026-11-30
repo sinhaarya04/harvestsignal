@@ -44,3 +44,9 @@ export const pilotFeedback = sqliteTable('pilot_feedback', {
   id: text('id').primaryKey(), participant_id: text('participant_id').notNull(), kind: text('kind').notNull(), note: text('note').notNull(),
   sale_price: real('sale_price'), sale_date: text('sale_date'), created_at: text('created_at').notNull(),
 });
+export const boundaryReviews = sqliteTable('boundary_reviews', {
+  id: integer('id').primaryKey({autoIncrement:true}), region_id: text('region_id').notNull(),
+  scope: text('scope').notNull(), dataset_version: text('dataset_version').notNull(), feature_id: text('feature_id').notNull(),
+  status: text('status').notNull(), evidence_source: text('evidence_source').notNull(), notes: text('notes').notNull(),
+  reviewer: text('reviewer').notNull(), review_date: text('review_date').notNull(), created_at: text('created_at').notNull(),
+}, t => [index('boundary_review_lookup').on(t.region_id,t.scope,t.dataset_version,t.feature_id,t.id)]);

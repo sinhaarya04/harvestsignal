@@ -14,6 +14,14 @@ Coordinates are provisional town-centred squares extending 2 km each way, not co
 
 ## Working now
 
+### Remote field-boundary review
+
+Open **Field boundaries** (or `?view=boundaries`) to explore 3,039 Barbigha and 2,610 Shekhpura satellite candidate polygons. The 2025 Fields of the World / PRUE layer is derived from 10 m Sentinel-2 imagery and is licensed CC BY 4.0. All local regional confidence scores are missing. These are unconfirmed candidate shapes, with no crop, variety, ownership or farm identity attached.
+
+The interactive map supports selection, candidate-ID search, review-status and area filters, street context, and GeoJSON export. A reviewer can record a map reference, notes, reviewer and date, and mark a shape as a candidate, map reviewed, needing correction, or excluded. D1 retains every revision; backups include the complete history. Reviews are scoped to the precise study coordinates and source-file hash. Changing the study area hides incompatible shapes and reviews.
+
+Map review preserves the original geometry and never marks a farm confirmed. It is a record of supplied evidence, not independent verification. A detailed village map with readable plot numbers, sheet/survey details and identifiable landmarks is still needed for actual comparisons. Geometry correction and parcel-based satellite extraction are not implemented; environmental charts retain the study-square scope. See [research/README.md](research/README.md#candidate-boundary-provenance) for provenance.
+
 The 2026-10-12 public archive contains 2,097 valid daily weather records (2021-01-01 through 2026-09-28) and 132 MODIS composites (2021-01-01 through 2026-09-14) for each of the three previous study areas. Good-only NDVI is available for 34, 57, and 50 composites respectively; rejected means remain missing. Nine real Sentinel scene windows were processed separately. Earth Engine schema-v2 collection contains 207 validated monthly observations: 69 per area from January 2021 through September 2026. Each area has 68 months with at least 50% mapped-cropland coverage; lower-quality observations remain visible in the records.
 
 - **NASA ORNL DAAC / MOD13Q1 v061:** public, 250 m, 16-day NDVI for a configurable square. Fetches NDVI and pixel reliability separately, verifies alignment and scale, stores good-only (flag 0) and good + marginal (flags 0–1) means separately, and shows missing means and pixel coverage. Research exports retain good-only means and their coverage. Recent refreshes fetch up to ten composites. Research lab backfills use resumable five-date batches, skip already saved periods, and retain earlier history.
@@ -36,6 +44,8 @@ Requires Node 22.13+ and npm. Install dependencies, build the Worker configurati
 npm ci
 npm run build
 node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0000_graceful_namorita.sql
+node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0001_wide_misty_knight.sql
+node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0002_outstanding_wiccan.sql
 npm run dev -- --port 5180
 ```
 
@@ -61,11 +71,12 @@ Verified historical market prices, field-confirmed farm areas, a trained and val
 ## Validation
 
 ```sh
-node --test tests/domain.test.mjs tests/research.test.mjs tests/earth-engine.test.mjs tests/snapshot.test.mjs tests/study-areas.test.mjs
+node --test tests/*.test.mjs
 node tests/integration.mjs
 node tests/research-integration.mjs
 node tests/earth-engine-integration.mjs
 node tests/study-areas-integration.mjs
+node tests/boundaries-integration.mjs
 .research-venv/bin/python -m unittest discover -s research -p 'test_*.py'
 node node_modules/typescript/bin/tsc --noEmit
 npm run build

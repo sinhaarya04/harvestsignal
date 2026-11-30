@@ -15,6 +15,13 @@
       "when": 1791846367879,
       "tag": "0001_wide_misty_knight",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1791917957761,
+      "tag": "0002_outstanding_wiccan",
+      "breakpoints": true
     }
   ]
 }
