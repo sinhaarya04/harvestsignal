@@ -34,7 +34,19 @@ node scripts/backfill-public.mjs 2021
 node scripts/backfill-public.mjs 2025 barbigha,shekhpura
 ```
 
-With no area argument, the collector uses the two active study areas. The Observation history view provides the same collector. Weather requests cover a year at a time; MODIS requests cover five composites with a matched quality layer. Published completed periods only. Already saved periods are skipped, records merge by date, and a failed batch preserves earlier work. NASA fill values and rejected MODIS means remain missing. The UI must stay open for its collector; no unattended schedule is connected yet.
+With no area argument, the collector uses the two active study areas. The hosted Research lab provides the same collector. Weather requests cover a year at a time; MODIS requests cover five composites with a matched quality layer. Published completed periods only. Already saved periods are skipped, records merge by date, and a failed batch preserves earlier work. NASA fill values and rejected MODIS means remain missing. The UI must stay open for its collector; no unattended schedule is connected yet.
+
+## XGBoost + ARIMA research
+
+Download the app's Feature CSV after importing verified prices:
+
+```sh
+.research-venv/bin/python research/train_ensemble.py /absolute/path/features.csv --output work/price-model-report.json
+```
+
+At least 80 consecutive completed weekly observations are required. The tool compares fixed XGBoost and ARIMA(1,1,1) models, last-price persistence, and an eligible seasonal baseline. Blend weights are selected on 12 validation weeks before a separate 12-week holdout. Training expands at each origin, no random splits or price interpolation. ARIMA non-convergence stops the run. The input file's SHA-256 is included in the report.
+
+The default model uses only lagged price and calendar predictors. `--allow-retrospective-environment` adds weather delayed by an assumed 14 days and MODIS delayed by an assumed 30 days. Historical publication times remain unknown; this mode is explicitly retrospective and cannot establish operational environmental forecast performance. Missing values are passed to XGBoost, not silently imputed. No real model is trained without real price history.
 
 ## Earth Engine monthly collection
 

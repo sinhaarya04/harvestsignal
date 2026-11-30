@@ -23,6 +23,13 @@ test('weekly medians exclude unfinished weeks, preserve gaps, and never interpol
  const rows=[{date:'2026-08-31',price:2100,source:'fixture'},{date:'2026-09-01',price:2300,source:'fixture'},{date:'2026-09-14',price:2400,source:'fixture'},{date:'2026-09-21',price:2500,source:'fixture'}];
  const weeks=aggregateWeeks(rows,'2026-09-22');assert.equal(weeks.length,2);assert.equal(weeks[0].price,2200);assert.equal(weeks[0].end,'2026-09-06');assert.equal(contiguousTail(weeks).length,1);
 });
+test('forecast holdouts use only earlier prices and stale history stays labeled',()=>{
+ const prices=Array.from({length:24},(_,i)=>({date:shiftDate('2025-01-06',i*7),price:2000+i*10,source:'test fixture'}));
+ const forecast=forecastPrices(prices,'2026-10-12');assert.equal(forecast.tests.length,12);assert.equal(forecast.stale,true);assert.equal(forecast.target,shiftDate(forecast.asOf,7));
+ const changed=prices.map((p,i)=>i===23?{...p,price:5000}:p),next=forecastPrices(changed,'2026-10-12');
+ assert.equal(forecast.tests.at(-1).prediction,next.tests.at(-1).prediction);
+ assert.throws(()=>forecastPrices(prices.slice(0,10),'2026-10-12'));
+});
 test('feature join respects composite end and does not invent complete rainfall weeks',()=>{
  const rows=featureRows([{start:'2026-09-07',end:'2026-09-13',price:2000,observations:2}], [{date:'2026-09-07',temperature:30,rainfall:2}], [qualityNDVI([8000],[0],'2026-09-01')]);
  assert.equal(rows[0].ndvi,null);assert.equal(rows[0].rainfall_mm,null);assert.equal(rows[0].rainfall_days,1);assert.equal(rows[0].publication_times_known,false);
