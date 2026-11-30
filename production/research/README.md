@@ -68,6 +68,18 @@ node scripts/import-earth-engine.mjs /absolute/path/HarvestSignal_Sentinel2_Mont
 
 This validates before writing the raw CSV and archive. The app bootstraps the archive only for matching areas. Feature CSVs add retrospective monthly NDVI, coverage, month end, and age; the Python trainer does not yet use these new columns. Historical publication times are unknown, so they cannot establish operational forecast performance. Manual exports work; authenticated server API refresh and unattended scheduling remain pending. Monitor Community compute usage before expanding the scope.
 
+## Checks
+
+```sh
+node --test tests/domain.test.mjs tests/research.test.mjs tests/earth-engine.test.mjs tests/snapshot.test.mjs
+node tests/integration.mjs
+node tests/research-integration.mjs
+node tests/earth-engine-integration.mjs
+.research-venv/bin/python -m unittest discover -s research -p 'test_*.py'
+```
+
+Integration fixtures are loopback-only, use named QA varieties and a QA participant, and restore study-area settings. Remove fixture rows after tests; never run fixture scripts against a hosted app. Consent history and forecast invalidation are checked without contacting any participant.
+
 ## Source references
 
 - NASA ORNL DAAC RESTful service: https://doi.org/10.3334/ORNLDAAC/1600
