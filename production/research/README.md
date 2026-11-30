@@ -68,6 +68,16 @@ node scripts/import-earth-engine.mjs /absolute/path/HarvestSignal_Sentinel2_Mont
 
 This validates before writing the raw CSV and archive. The app bootstraps the archive only for matching areas. Feature CSVs add retrospective monthly NDVI, coverage, month end, and age; the Python trainer does not yet use these new columns. Historical publication times are unknown, so they cannot establish operational forecast performance. Manual exports work; authenticated server API refresh and unattended scheduling remain pending. Monitor Community compute usage before expanding the scope.
 
+## Candidate boundary provenance
+
+`data/boundary-manifest.json` records the two dataset hashes, IDs, original study coordinates, source year and collection date. The unchanged GeoJSON subsets in `public/boundaries/` contain 3,039 Barbigha and 2,610 Shekhpura candidates from the **2025** FTW / PRUE predictions, derived from **10 m Sentinel-2**. All regional reliability values in these local subsets are null. The source does not establish current farm boundaries, crop, variety or ownership.
+
+The public Bihar source is the [FTW / PRUE catalog item](https://data.source.coop/ftw/global-data/predictions/vectors/alpha/results-by-admin-conf/admin:country_code=IN/IN_BR.json), distributed through [Source Cooperative](https://source.coop/ftw/global-data) under CC BY 4.0. Queries used the original 2 km half-width study squares and exact polygon intersection; edge-crossing shapes are retained whole. Dataset-year selection used UTC. The source-file SHA-256 is the review dataset version.
+
+The reproducible extractor, original item metadata, full collection report and original subsets are saved in the parent workspace under `collections/2026-10-13/remote-boundaries/`. The app bundles those exact subsets, adds evidence records in D1, and exports reviewed copies with `field_confirmed: false`. Geometry remains unchanged. No source polygon has yet been matched against an independently supplied village map; no real reviews are seeded.
+
+Use a full village sheet with readable plot numbers, survey/sheet identifier, scale and recognizable landmarks for comparison. A cadastral parcel can differ from the cultivated field. Record discrepancies as **Needs correction**; do not promote map alignment to crop or farmer confirmation. Parcel-based NDVI extraction is a later step after a suitable reviewed geometry exists.
+
 ## Checks
 
 ```sh
