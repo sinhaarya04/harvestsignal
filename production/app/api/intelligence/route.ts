@@ -1,6 +1,8 @@
 import { z } from 'zod';
 import { getBundle, getRegion, runtimeSecrets, saveFailure, saveForecast, savePrices, saveSnapshot, updateRegion } from '@/db/intelligence';
 import { PRIMARY_REGION_ID, REGION_IDS, csvText, featureRows, forecastPrices, parsePriceRows } from '@/lib/intelligence/domain';
+import { refreshMandi } from '@/db/mandi-watch';
+import { ACTIVE_REGION_IDS } from '@/lib/intelligence/domain';
 import { fetchMarket, fetchSentinel, fetchVegetation, fetchWeather } from '@/lib/intelligence/providers';
 export const dynamic='force-dynamic';
 const regionId=z.enum(REGION_IDS);
@@ -28,6 +30,11 @@ export async function POST(request:Request){
       const prior=await getBundle(region.id);const cached=input.provider==='vegetation'?prior.vegetation:input.provider==='sentinel'?prior.sentinel:input.provider==='weather'?prior.weather:null;
       if(cached&&(input.provider!=='vegetation'||('version' in cached&&cached.version===2))&&Date.now()-Date.parse(cached.provenance.fetchedAt)<15*60*1000)return json({ok:true,cached:true});
       if(input.provider==='market'){
+        if(ACTIVE_REGION_IDS.includes(region.id)) {
+          if(region.variety!=='Super Ponni')return json({error:'Select Super Ponni to check the pilot mandi series.'},409);
+          const check=await refreshMandi(region);
+          return json({ok:check.status==='complete',count:check.added,check,error:check.status==='complete'?undefined:'Some mandi sources were unavailable or conflicting. See source results.'},check.status==='complete'?200:502);
+        }
         const records=await fetchMarket(region,runtimeSecrets().DATA_GOV_IN_API_KEY??'');
         if(!records.length)throw new Error('The current-day feed has no matching rows. Market reporting may be sparse; use a verified historical CSV.');
         const csv=csvText(records.map(r=>({date:r.arrival_date,price:r.modal_price,market:r.market,commodity:r.commodity,variety:r.variety})));
