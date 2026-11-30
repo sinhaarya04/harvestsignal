@@ -48,3 +48,133 @@
 
 .atlas-refresh-panel{display:flex;align-items:flex-start;justify-content:space-between;gap:22px;padding:22px 24px;background:#f8fcf7}.atlas-refresh-panel>div{min-width:0}.atlas-refresh-panel h2{font-size:20px}.atlas-refresh-panel p:not(.eyebrow){font-size:13px;line-height:1.8;color:#567562;margin-top:9px}.atlas-area-coverage{display:flex;flex-wrap:wrap;gap:8px 25px;font-size:12px;margin-top:12px;color:#496e55}.atlas-refresh-panel p.atlas-check-note{font-size:11px;color:#718677}.atlas-provenance-link{display:inline-block;font-size:12px;margin-top:9px;color:#23734f;text-decoration:underline}.atlas-refresh-panel p.atlas-inline-warning{color:#98602d}.atlas-refresh-panel>.button{font-size:12px;flex-shrink:0}
 @media(max-width:800px){.atlas-refresh-panel{flex-direction:column;padding:19px 17px}}
+
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/type/dm-sans.woff2') format('woff2');
+  font-weight: 100 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Newsreader';
+  src: url('/type/newsreader.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  --background: #f8f7f2;
+  --foreground: #26291e;
+  --primary: #475437;
+  --primary-foreground: #fff;
+  --card: #fffefa;
+  --border: #dcdcd0;
+  --muted: #eeeee5;
+}
+body { font-family: 'DM Sans', system-ui, sans-serif; }
+.fieldwork-header { background: #faf9f5; border-bottom: 1px solid var(--border); }
+.fieldwork-bar, .fieldwork-content > main {
+  max-width: 1500px;
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: clamp(18px, 3.6vw, 66px);
+}
+.fieldwork-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 0 22px; min-height: 72px; }
+.fieldwork-brand { display: inline-flex; align-items: center; gap: 9px; color: #2e3727; font-weight: 700; font-size: 25px; letter-spacing: -1.5px; white-space: nowrap; }
+.fieldwork-brand svg { color: #5c6b44; }
+.fieldwork-nav { order: 1; display: flex; align-items: stretch; gap: clamp(10px, 1.25vw, 23px); }
+.fieldwork-nav a { display: inline-flex; align-items: center; color: #595d50; font-size: 13px; white-space: nowrap; padding-block: 25px 22px; border-bottom: 2px solid transparent; }
+.fieldwork-nav a:hover, .fieldwork-nav a[aria-current] { color: #25321e; }
+.fieldwork-nav a[aria-current] { border-color: #637343; font-weight: 650; }
+.fieldwork-place { order: 2; margin-left: auto; display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: #595f4e; white-space: nowrap; }
+.fieldwork-content > main { padding-top: clamp(18px, 2.1vw, 34px); padding-bottom: 32px; }
+.fieldwork-masthead {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: clamp(236px, 19vw, 302px); display: grid; align-items: center;
+  background: #e9e7d9; border-radius: 5px;
+}
+.masthead-copy { margin: 36px 0 36px clamp(24px, 3.7vw, 62px); max-width: min(43%, 520px); position: relative; z-index: 1; }
+.masthead-location { color: #4f5943; font-size: 12px; font-weight: 550; letter-spacing: .025em; }
+.masthead-location span { padding: 0 6px; color: #828771; }
+.masthead-copy h1 { font-family: 'Newsreader', Georgia, serif; font-weight: 440; font-size: clamp(48px, 5.4vw, 79px); letter-spacing: -.052em; line-height: 1; margin: 18px 0 7px; color: #29321e; }
+.masthead-description { color: #484d3c; max-width: 44ch; font-size: clamp(14px, 1.15vw, 17px); line-height: 1.55; }
+.field-film { margin: 0; position: absolute; inset: 0 0 0 44%; z-index: 0; background: #e9e7d9; }
+.field-film img,.field-film video { position: absolute; width: 100%; height: 100%; inset: 0; object-fit: cover; object-position: 50% 48%; }
+.field-film::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg,#e9e7d9,rgba(233,231,217,.8) 4%,rgba(233,231,217,.04) 21%,transparent 48%); }
+.field-film figcaption { position: absolute; z-index: 2; bottom: 12px; right: 14px; display: flex; align-items: center; gap: 5px; }
+.field-film figcaption a,.field-film button { background: #fcfbf1ed; color: #2c3525; border: 1px solid #ffffff90; border-radius: 3px; }
+.field-film figcaption a { padding: 6px 9px; font-size: 12px; }
+.field-film button { display: grid; place-items: center; width: 34px; height: 32px; }
+.map-masthead { min-height: 184px; margin-bottom: 20px; }
+.map-masthead .masthead-copy { margin-block: 25px; }
+.map-masthead h1 { font-size: clamp(44px, 4.9vw, 64px); }
+.fieldwork-shell .selection-bar { padding: 14px 0; background: transparent; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; margin-bottom: 16px; }
+.selection-bar .text-button, .fieldwork-shell .text-button { color: #455536; }
+.fieldwork-shell .button { border-radius: 4px; }
+.fieldwork-shell .button.primary { background: var(--primary); color: white; }
+.fieldwork-shell .button.secondary { border-color: #cfd1c3; color: #3e4934; background: #fbfbf6; }
+.fieldwork-shell .button:hover:not(:disabled) { filter: brightness(.96); }
+.fieldwork-shell select, .fieldwork-shell .field input, .fieldwork-shell .field textarea { border-color: #cfd1c4; color: #343c2e; border-radius: 4px; background-color: #fffefa; }
+.fieldwork-shell .study-scope-note { background: transparent; padding: 0; display: flex; align-items: baseline; gap: 12px; color: #5b604f; margin-bottom: 19px; font-size: 12px; }
+.study-scope-note strong { color: #424a35; white-space: nowrap; }
+.fieldwork-shell .study-scope-note p { margin: 0; line-height: 1.55; }
+.fieldwork-shell .panel, .fieldwork-shell .metric { background: var(--card); border: 1px solid var(--border); border-radius: 5px; box-shadow: none; }
+.fieldwork-shell .metrics { gap: 0; border-block: 1px solid var(--border); }
+.fieldwork-shell .metric { padding: 17px 22px; background: transparent; border: 0; border-radius: 0; }
+.fieldwork-shell .metric + .metric { border-left: 1px solid var(--border); }
+.metric strong { font-weight: 500; font-variant-numeric: tabular-nums; }
+.fieldwork-shell .metric>span, .fieldwork-shell .metric small, .fieldwork-shell .panel-header p:not(.eyebrow) { color: #5c6354; }
+.fieldwork-shell .panel-header h2 { font-weight: 580; letter-spacing: -.035em; }
+.fieldwork-shell .eyebrow { color: #626b53; letter-spacing: .09em; }
+.fieldwork-shell .context-panel { background: #384631; }
+.fieldwork-shell .context-panel .eyebrow { color: #e2e7ce; }
+.fieldwork-shell .panel-note, .fieldwork-shell .format-note, .fieldwork-shell th { background: #f4f4eb; color: #535c48; }
+.fieldwork-shell .page-footer { color: #636958; }
+@media (max-width: 1130px) {
+  .fieldwork-bar { gap: 0; padding-top: 12px; }
+  .fieldwork-brand { font-size: 23px; }
+  .fieldwork-place { order: 0; }
+  .fieldwork-nav { flex-basis: 100%; overflow-x: auto; gap: 22px; scrollbar-width: thin; }
+  .fieldwork-nav a { padding: 12px 0 10px; }
+}
+@media (max-width: 700px) {
+  .fieldwork-nav { gap: 17px; }
+  .fieldwork-masthead, .map-masthead { min-height: 0; display: flex; flex-direction: column; align-items: stretch; }
+  .masthead-copy, .map-masthead .masthead-copy { margin: 21px 21px 16px; max-width: none; }
+  .masthead-copy h1, .map-masthead h1 { font-size: clamp(42px, 10vw, 55px); margin: 10px 0 4px; }
+  .masthead-description { font-size: 14px; }
+  .field-film { flex: none; height: clamp(116px, 34vw, 190px); position: relative; inset: auto; }
+  .field-film::after { display: none; }
+  .map-masthead .field-film { height: 96px; }
+  .field-film figcaption { right: 9px; bottom: 7px; }
+  .fieldwork-shell .selection-bar { gap: 9px 12px; }
+  .fieldwork-shell .selection-bar>div { flex: 1 0 100%; }
+  .fieldwork-shell .selection-bar label { display: inline; }
+  .fieldwork-shell .selection-bar select { max-width: calc(100% - 95px); }
+  .fieldwork-shell .selection-bar .text-button { margin-left: 0; }
+  .selection-bar .sync-source { margin-left: auto; min-height: 34px; padding: 6px 9px; }
+  .fieldwork-shell .study-scope-note { display: block; }
+  .fieldwork-shell .metric { padding: 14px 10px; }
+  .fieldwork-shell .metric:nth-child(odd) { border-left: 0; }
+  .fieldwork-shell .metrics.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fieldwork-shell .metrics.three>.metric:last-child { grid-column: auto; border-left: 1px solid var(--border); }
+  .fieldwork-shell .metric strong { font-size: 27px; }
+}
+.fieldwork-menu { display: none; }
+.field-film img, .field-film video { object-position: 50% 27%; }
+@media (max-width: 700px) {
+  .fieldwork-bar { min-height: 58px; padding-block: 9px; justify-content: space-between; }
+  .fieldwork-place { display: none; }
+  .fieldwork-menu {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 40px; padding-inline: 9px; color: #35412c; font-size: 14px;
+    background: transparent; border: 0;
+  }
+  .fieldwork-menu[aria-expanded="false"] ~ nav { display: none; }
+  .fieldwork-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; padding: 9px 0; }
+  .fieldwork-nav a { white-space: normal; padding: 9px 2px; }
+  .fieldwork-shell .selection-bar>div { width: 100%; min-width: 0; }
+  .fieldwork-shell .selection-bar label { flex: none; }
+  .fieldwork-shell .selection-bar select { flex: 1 1 0; width: 0; min-width: 0; max-width: 100%; }
+  .fieldwork-shell .metric strong.text-value { font-size: 20px; }
+}
