@@ -14,6 +14,43 @@ Coordinates are provisional town-centred squares extending 2 km each way, not co
 
 ## Working now
 
+### Whole-area satellite imagery
+
+The expanded field atlas reads a validated, versioned acquisition through `/api/atlas-imagery`.
+Images live in the existing `BUCKET` R2 binding. A publication only advances after all
+advertised PNGs have matching server-computed SHA-256 hashes, sizes and dimensions.
+Acquisitions are immutable, older acquisitions cannot replace newer ones, and conditional
+writes protect against concurrent publishers. Reads expose only manifest-listed images.
+The browser checks saved state every five minutes and keeps its previous acquisition
+visible until every replacement tile loads. Failed updates have a retry control.
+
+Collection is still an explicit job, not an unattended schedule. `scripts/collect-whole-area-imagery.py`
+selects one acquisition for the exact two-circle footprint, requiring 99.9% observed
+and 90% screened coverage for both the union and each area. Run it with
+`.research-venv/bin/python` and `--current-manifest` pointing at the last published
+manifest. It writes immutable run directories and `last-check.json` under `work/whole-area-imagery`.
+
+Publish with Node 22.13+:
+
+```sh
+node scripts/publish-atlas-imagery.mjs --site SITE_ORIGIN --manifest RUN/manifest.json --report work/whole-area-imagery/last-check.json
+```
+
+The script verifies local bytes, waits for credentials JSON on hidden stdin, uploads
+tiles, advances the manifest, saves the collection check, and verifies every served
+tile. Credentials are `publishToken` (the server's `ATLAS_PUBLISH_TOKEN` runtime secret)
+and, for the private hosted site, `serviceToken` obtained through supported Sites access.
+Never put credentials in command arguments, source, logs or schedule prompts. A future
+unattended runner needs its own secure access to these credentials. Use `--check-only`
+without `--manifest` to record an unchanged/failed collection while preserving imagery.
+No public write access or scheduled job is enabled by this release.
+
+For HTTP verification, use a disposable local Worker with
+`--persist-to .wrangler/atlas-imagery-qa` and
+`--var ATLAS_PUBLISH_TOKEN:local-test-only-not-a-production-secret` on port 5181.
+Run `npm run test:atlas-api` before and after publishing a real local acquisition.
+The checks refuse non-loopback hosts. Existing review and participant records are not modified.
+
 ### Remote field-boundary review
 
 Open **Field boundaries** (or `?view=boundaries`) to explore 3,039 Barbigha and 2,610 Shekhpura satellite candidate polygons. The 2025 Fields of the World / PRUE layer is derived from 10 m Sentinel-2 imagery and is licensed CC BY 4.0. All local regional confidence scores are missing. These are unconfirmed candidate shapes, with no crop, variety, ownership or farm identity attached.
