@@ -1,7 +1,7 @@
 import { env } from 'cloudflare:workers';
-import { ACTIVE_REGION_IDS, aggregateWeeks, DEFAULT_REGIONS, scopeFor, today } from '@/lib/intelligence/domain';
+import { ACTIVE_REGION_IDS, aggregateWeeks, DAY, DEFAULT_REGIONS, scopeFor, today } from '@/lib/intelligence/domain';
 import { pilotPriceArchive } from '@/lib/intelligence/price-archive';
-import type { Bundle, DailyPrice, EarthEngineMonthly, Provider, Region, Run } from '@/lib/intelligence/types';
+import type { Bundle, DailyPrice, EarthEngineMonthly, Forecast, Provider, Region, Run } from '@/lib/intelligence/types';
 import { processedSentinel } from '@/lib/intelligence/processed';
 import publicHistory from '@/data/public-history.json';
 import earthEngineHistory from '@/data/earth-engine-history.json';
@@ -18,13 +18,16 @@ export async function getBundle(id:string):Promise<Bundle> {
   await bootstrapPublicHistory(region);
   const priceArchive=pilotPriceArchive(region);
   if(priceArchive)await bootstrapPrices(region,priceArchive.rows);
-  const [snaps,priceRows,runs]=await Promise.all([
+  const [snaps,priceRows,runs,forecast]=await Promise.all([
     db().prepare('SELECT provider,payload FROM snapshots WHERE region_id=? AND scope=?').bind(id,scopeFor(region)).all<{provider:string;payload:string}>(),
     db().prepare('SELECT date,price,source,ingested_at FROM market_prices WHERE region_id=? AND commodity=? AND variety=? ORDER BY date').bind(id,region.commodity,region.variety).all<DailyPrice>(),
     db().prepare('SELECT * FROM ingestion_runs WHERE region_id=? ORDER BY created_at DESC LIMIT 15').bind(id).all<Run>(),
+    db().prepare('SELECT id,payload,created_at FROM forecast_runs WHERE region_id=? AND commodity=? AND variety=? AND invalidated_at IS NULL ORDER BY created_at DESC LIMIT 1').bind(id,region.commodity,region.variety).first<{id:string;payload:string;created_at:string}>(),
   ]);
   const data=Object.fromEntries(snaps.results.map(s=>[s.provider,JSON.parse(s.payload)])),secrets=runtimeSecrets();
-  return {regions,region,priceArchive:priceArchive?.info??null,vegetation:data.vegetation??null,sentinel:data.sentinel??null,processedSentinel:processedSentinel(region),earthEngine:data.earth_engine??null,weather:data.weather??null,prices:priceRows.results,weeks:aggregateWeeks(priceRows.results),forecast:null,runs:runs.results,connections:{market:!!secrets.DATA_GOV_IN_API_KEY,earthEngine:false,telecom:false}};
+  const saved:Forecast|null=forecast?{...JSON.parse(forecast.payload),id:forecast.id,created_at:forecast.created_at}:null;
+  if(saved)saved.stale=saved.target<today()||Date.parse(today())-Date.parse(saved.asOf)>14*DAY;
+  return {regions,region,priceArchive:priceArchive?.info??null,vegetation:data.vegetation??null,sentinel:data.sentinel??null,processedSentinel:processedSentinel(region),earthEngine:data.earth_engine??null,weather:data.weather??null,prices:priceRows.results,weeks:aggregateWeeks(priceRows.results),forecast:saved,runs:runs.results,connections:{market:!!secrets.DATA_GOV_IN_API_KEY,earthEngine:false,telecom:false}};
 }
 async function bootstrapPrices(region:Region,rows:DailyPrice[]){
   const saved=await db().prepare('SELECT date FROM market_prices WHERE region_id=? AND commodity=? AND variety=?').bind(region.id,region.commodity,region.variety).all<{date:string}>();
@@ -84,4 +87,5 @@ export async function savePrices(region:Region,rows:DailyPrice[]) {
     runStatement(region.id,'market','success',rows.length,'Validated market prices imported; existing dates updated.',now),
   ]);
 }
+export async function saveForecast(region:Region,result:Forecast){const id=crypto.randomUUID(),created_at=new Date().toISOString();await db().prepare('INSERT INTO forecast_runs (id,region_id,commodity,variety,payload,created_at) VALUES (?,?,?,?,?,?)').bind(id,region.id,region.commodity,region.variety,JSON.stringify(result),created_at).run();return {...result,id,created_at};}
 export async function updateRegion(region:Region){const prior=await getRegion(region.id);const moved=scopeFor(prior)!==scopeFor(region);await db().prepare('UPDATE regions SET latitude=?,longitude=?,radius_km=?,variety=?,updated_at=?,confirmed_at=?,area_evidence=? WHERE id=?').bind(region.latitude,region.longitude,region.radius_km,region.variety,new Date().toISOString(),moved?null:prior.confirmed_at??null,moved?null:prior.area_evidence??null,region.id).run();}

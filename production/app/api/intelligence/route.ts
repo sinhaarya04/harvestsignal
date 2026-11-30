@@ -1,12 +1,13 @@
 import { z } from 'zod';
-import { getBundle, getRegion, runtimeSecrets, saveFailure, savePrices, saveSnapshot, updateRegion } from '@/db/intelligence';
-import { PRIMARY_REGION_ID, REGION_IDS, csvText, featureRows, parsePriceRows } from '@/lib/intelligence/domain';
+import { getBundle, getRegion, runtimeSecrets, saveFailure, saveForecast, savePrices, saveSnapshot, updateRegion } from '@/db/intelligence';
+import { PRIMARY_REGION_ID, REGION_IDS, csvText, featureRows, forecastPrices, parsePriceRows } from '@/lib/intelligence/domain';
 import { fetchMarket, fetchSentinel, fetchVegetation, fetchWeather } from '@/lib/intelligence/providers';
 export const dynamic='force-dynamic';
 const regionId=z.enum(REGION_IDS);
 const schema=z.discriminatedUnion('action',[
   z.object({action:z.literal('sync'),region:regionId,provider:z.enum(['vegetation','sentinel','weather','market'])}),
   z.object({action:z.literal('import'),region:regionId,csv:z.string().min(1).max(1500000),source:z.string().min(1).max(600)}),
+  z.object({action:z.literal('forecast'),region:regionId}),
   z.object({action:z.literal('settings'),region:regionId,latitude:z.number().min(23).max(29),longitude:z.number().min(82).max(90),radius_km:z.number().int().min(1).max(10),variety:z.string().trim().min(1).max(80)}),
 ]);
 function json(data:unknown,status=200){return Response.json(data,{status,headers:{'Cache-Control':'no-store'}});}
@@ -22,6 +23,7 @@ export async function POST(request:Request){
     const input=schema.parse(JSON.parse(raw)),region=await getRegion(input.region);
     if(input.action==='settings'){await updateRegion({...region,...input});return json({ok:true});}
     if(input.action==='import'){const rows=parsePriceRows(input.csv,input.source,region);await savePrices(region,rows);return json({ok:true,count:rows.length});}
+    if(input.action==='forecast'){const bundle=await getBundle(region.id);const forecast=await saveForecast(region,forecastPrices(bundle.prices));return json({ok:true,forecast});}
     try {
       const prior=await getBundle(region.id);const cached=input.provider==='vegetation'?prior.vegetation:input.provider==='sentinel'?prior.sentinel:input.provider==='weather'?prior.weather:null;
       if(cached&&(input.provider!=='vegetation'||('version' in cached&&cached.version===2))&&Date.now()-Date.parse(cached.provenance.fetchedAt)<15*60*1000)return json({ok:true,cached:true});
