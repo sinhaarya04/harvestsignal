@@ -6,6 +6,7 @@ import { processedSentinel } from '@/lib/intelligence/processed';
 import publicHistory from '@/data/public-history.json';
 import earthEngineHistory from '@/data/earth-engine-history.json';
 import { snapshotUpsert } from './snapshot-sql';
+import { weatherCaptureInsert } from './weather-vintage';
 export function db(){if(!env.DB)throw new Error('Database binding DB is missing.');return env.DB;}
 export function runtimeSecrets(){return env as unknown as Record<string,string|undefined>;}
 export async function getRegions():Promise<Region[]> {
@@ -61,10 +62,12 @@ async function bootstrapPublicHistory(region:Region){
     await db().batch([db().prepare(snapshotUpsert).bind(saved?.id??crypto.randomUUID(),region.id,scopeFor(region),provider,JSON.stringify(payload),at),runStatement(region.id,provider,'success',seed.points.filter(p=>!dates.has(p.date)).length,'Initialized real public observations collected with this source release.',at)]);
   }
 }
-export async function saveSnapshot(region:Region,provider:Provider,payload:unknown,count:number) {
+export async function saveSnapshot(region:Region,provider:Provider,payload:unknown,count:number,collection?:'routine-sync') {
   const now=new Date().toISOString();
+  const scope=scopeFor(region),serialized=JSON.stringify(payload);
   await db().batch([
-    db().prepare(snapshotUpsert).bind(crypto.randomUUID(),region.id,scopeFor(region),provider,JSON.stringify(payload),now),
+    db().prepare(snapshotUpsert).bind(crypto.randomUUID(),region.id,scope,provider,serialized,now),
+    ...(provider==='weather'&&collection==='routine-sync'?[weatherCaptureInsert(db(),region.id,scope,serialized,now)]:[]),
     runStatement(region.id,provider,'success',count,'Fetched from the upstream API and saved.',now),
   ]);
 }
