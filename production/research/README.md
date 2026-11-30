@@ -36,6 +36,26 @@ node scripts/backfill-public.mjs 2025 barbigha,shekhpura
 
 With no area argument, the collector uses the two active study areas. The Observation history view provides the same collector. Weather requests cover a year at a time; MODIS requests cover five composites with a matched quality layer. Published completed periods only. Already saved periods are skipped, records merge by date, and a failed batch preserves earlier work. NASA fill values and rejected MODIS means remain missing. The UI must stay open for its collector; no unattended schedule is connected yet.
 
+## Earth Engine monthly collection
+
+The 2026-10-12 collection round saved 207 validated monthly observations: 69 per area from January 2021 through September 2026. Each area has 68 months meeting the 50% mapped-cropland coverage threshold. A two-month sample verified the sampling correction before the full job ran. Earlier files with inconsistent coverage were excluded. The full job completed in 31 seconds with reported batch compute usage of 3.3522 EECU-seconds. See `data/earth-engine-collection.json` for export counts and input-file checksums.
+
+The existing 207 monthly observations belong to the previous three areas. The current script and app download target Barbigha and Shekhpura; those locations require new exports.
+
+The collection used a registered Earth Engine Community project. `earth_engine_monthly.js` creates a schema-v2 monthly Sentinel-2 table from January 2021 through the last completed UTC calendar month. NDVI uses harmonized B4/B8 reflectance and SCL 4/5 pixels. Monthly pixel medians are reprojected onto one explicit 10 m UTM grid and masked by WorldCover 2021 class 40. The spatial mean is unweighted; both its pixel count and the denominator use pixel-centre inclusion. Weighted means combined with unweighted counts produced inconsistent boundary coverage in earlier attempts, which were rejected and never imported.
+
+Research lab provides a script download populated from the current study-area settings. Paste it into the [Code Editor](https://code.earthengine.google.com/), select the registered project, run the script, then run **HarvestSignal_Sentinel2_Cropland_Monthly_V2** from Tasks. Download the completed CSV from the HarvestSignal Drive folder and import it in Research lab. All rows validate before a single database batch writes anything; repeated months update by date while disjoint history remains. Changed coordinates hide old results and require a matching export. Script templates are checked against the research source.
+
+The importer checks schema, source/dataset identifiers, scope, complete months, finite NDVI, valid/mapped pixel counts, and coverage within 0–100%. SHA-256 receipts accompany imported points and downloads. These checks do not authenticate a hand-edited file. Monthly medians may combine different acquisition dates; scene counts are granules, not independent clear days. The chart selects at least 50% mapped-cropland coverage and preserves lower-quality rows in the table. Cropland is historical and does not classify paddy. Confirm farm locations before interpreting these approximate market-centred squares.
+
+To prepare a downloaded public export for source-controlled deployment:
+
+```sh
+node scripts/import-earth-engine.mjs /absolute/path/HarvestSignal_Sentinel2_Monthly_V2_YYYYMMDD.csv
+```
+
+This validates before writing the raw CSV and archive. The app bootstraps the archive only for matching areas. Feature CSVs add retrospective monthly NDVI, coverage, month end, and age; the Python trainer does not yet use these new columns. Historical publication times are unknown, so they cannot establish operational forecast performance. Manual exports work; authenticated server API refresh and unattended scheduling remain pending. Monitor Community compute usage before expanding the scope.
+
 ## Source references
 
 - NASA ORNL DAAC RESTful service: https://doi.org/10.3334/ORNLDAAC/1600
@@ -44,3 +64,4 @@ With no area argument, the collector uses the two active study areas. The Observ
 - Sentinel scene classification: https://sentiwiki.copernicus.eu/web/s2-processing
 - ESA WorldCover 2021 v200: https://doi.org/10.5281/zenodo.7254221
 - Rasterio windowed reads: https://rasterio.readthedocs.io/en/stable/topics/windowed-rw.html
+- Earth Engine harmonized Sentinel collection: https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2_SR_HARMONIZED

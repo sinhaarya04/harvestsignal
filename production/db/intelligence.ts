@@ -1,9 +1,10 @@
 import { env } from 'cloudflare:workers';
 import { ACTIVE_REGION_IDS, aggregateWeeks, DEFAULT_REGIONS, scopeFor, today } from '@/lib/intelligence/domain';
 import { pilotPriceArchive } from '@/lib/intelligence/price-archive';
-import type { Bundle, DailyPrice, Provider, Region, Run } from '@/lib/intelligence/types';
+import type { Bundle, DailyPrice, EarthEngineMonthly, Provider, Region, Run } from '@/lib/intelligence/types';
 import { processedSentinel } from '@/lib/intelligence/processed';
 import publicHistory from '@/data/public-history.json';
+import earthEngineHistory from '@/data/earth-engine-history.json';
 import { snapshotUpsert } from './snapshot-sql';
 export function db(){if(!env.DB)throw new Error('Database binding DB is missing.');return env.DB;}
 export function runtimeSecrets(){return env as unknown as Record<string,string|undefined>;}
@@ -23,7 +24,7 @@ export async function getBundle(id:string):Promise<Bundle> {
     db().prepare('SELECT * FROM ingestion_runs WHERE region_id=? ORDER BY created_at DESC LIMIT 15').bind(id).all<Run>(),
   ]);
   const data=Object.fromEntries(snaps.results.map(s=>[s.provider,JSON.parse(s.payload)])),secrets=runtimeSecrets();
-  return {regions,region,priceArchive:priceArchive?.info??null,vegetation:data.vegetation??null,sentinel:data.sentinel??null,processedSentinel:processedSentinel(region),earthEngine:null,weather:data.weather??null,prices:priceRows.results,weeks:aggregateWeeks(priceRows.results),forecast:null,runs:runs.results,connections:{market:!!secrets.DATA_GOV_IN_API_KEY,earthEngine:false,telecom:false}};
+  return {regions,region,priceArchive:priceArchive?.info??null,vegetation:data.vegetation??null,sentinel:data.sentinel??null,processedSentinel:processedSentinel(region),earthEngine:data.earth_engine??null,weather:data.weather??null,prices:priceRows.results,weeks:aggregateWeeks(priceRows.results),forecast:null,runs:runs.results,connections:{market:!!secrets.DATA_GOV_IN_API_KEY,earthEngine:false,telecom:false}};
 }
 async function bootstrapPrices(region:Region,rows:DailyPrice[]){
   const saved=await db().prepare('SELECT date FROM market_prices WHERE region_id=? AND commodity=? AND variety=?').bind(region.id,region.commodity,region.variety).all<{date:string}>();
@@ -40,9 +41,10 @@ async function bootstrapPrices(region:Region,rows:DailyPrice[]){
 }
 async function bootstrapPublicHistory(region:Region){
   const base=(publicHistory.regions as Record<string,{scope:string;weather:unknown;vegetation:unknown}>)[region.id];
-  const archive={scope:scopeFor(region),weather:base?.scope===scopeFor(region)?base.weather:null,vegetation:base?.scope===scopeFor(region)?base.vegetation:null};
+  const monthly=(earthEngineHistory.regions as Record<string,EarthEngineMonthly>)[region.id];
+  const archive={scope:scopeFor(region),weather:base?.scope===scopeFor(region)?base.weather:null,vegetation:base?.scope===scopeFor(region)?base.vegetation:null,earth_engine:monthly?.scope===scopeFor(region)?monthly:null};
   if(!archive||archive.scope!==scopeFor(region))return;
-  for(const provider of ['weather','vegetation'] as const){
+  for(const provider of ['weather','vegetation','earth_engine'] as const){
     const seed=archive[provider] as {points:{date:string}[];provenance:{requests:string[];fetchedAt:string};firstDate:string;lastDate:string}|null;
     if(!seed?.points.length)continue;
     const saved=await db().prepare('SELECT id,payload FROM snapshots WHERE region_id=? AND scope=? AND provider=?').bind(region.id,scopeFor(region),provider).first<{id:string;payload:string}>();
@@ -62,6 +64,14 @@ export async function saveSnapshot(region:Region,provider:Provider,payload:unkno
     db().prepare(snapshotUpsert).bind(crypto.randomUUID(),region.id,scopeFor(region),provider,JSON.stringify(payload),now),
     runStatement(region.id,provider,'success',count,'Fetched from the upstream API and saved.',now),
   ]);
+}
+export async function saveEarthEngineImports(regions:Region[],payloads:Record<string,EarthEngineMonthly>){
+  const now=new Date().toISOString(),statements=[];
+  for(const [id,payload] of Object.entries(payloads)){
+    const region=regions.find(r=>r.id===id);if(!region||scopeFor(region)!==payload.scope)throw Error('Study-area scope changed before import.');
+    statements.push(db().prepare(snapshotUpsert).bind(crypto.randomUUID(),id,payload.scope,'earth_engine',JSON.stringify(payload),now),runStatement(id,'earth_engine','success',payload.points.length,'Validated Earth Engine CSV imported; monthly dates merged.',now));
+  }
+  await db().batch(statements);
 }
 function runStatement(id:string,provider:string,status:string,count:number,message:string,at=new Date().toISOString()){return db().prepare('INSERT INTO ingestion_runs (id,region_id,provider,status,count,message,created_at) VALUES (?,?,?,?,?,?,?)').bind(crypto.randomUUID(),id,provider,status,count,message.slice(0,400),at);}
 export async function saveFailure(id:string,provider:Provider,message:string){await runStatement(id,provider,'error',0,message).run();}
