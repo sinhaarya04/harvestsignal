@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { DEFAULT_REGIONS, shiftDate, aggregateWeeks } from '../lib/intelligence/domain.ts';
 import { autoregression, evaluatePrices, readiness } from '../lib/intelligence/research.ts';
+import { informationDraft, normalizePhone } from '../lib/intelligence/pilot.ts';
 const prices=Array.from({length:90},(_,i)=>({date:shiftDate('2023-01-02',i*7),price:2000+i*3+40*Math.sin(i*.2),source:'QA fixture'}));
 test('model choice uses validation only, while held-out outcomes can change reported errors',()=>{
   const original=evaluatePrices(prices,'2026-10-12');
@@ -18,4 +19,8 @@ test('constant-price autoregression stays finite and calendar gaps prevent compa
 test('readiness exposes sparse and missing price weeks rather than inventing coverage',()=>{
   const rows=prices.filter((_,i)=>i!==20),bundle={region:DEFAULT_REGIONS[0],prices:rows,weeks:aggregateWeeks(rows),vegetation:null,weather:null};
   const report=readiness(bundle);assert.equal(report.missingWeeks,1);assert.equal(report.sparseWeeks,89);assert.equal(report.featureWeeks,0);assert.ok(report.issues.some(x=>x.includes('field confirmation')));
+});
+test('consent controls drafts and phone normalization preserves Indian mobile identity',()=>{
+  assert.equal(normalizePhone('70123 45678'),'+917012345678');assert.equal(normalizePhone('+91 70123 45678'),'+917012345678');assert.throws(()=>normalizePhone('123'));
+  const p={consent:'granted',language:'en'};assert.match(informationDraft(p,'Gulabbagh'),/Sale advice is not available/);assert.match(informationDraft(p,'Gulabbagh'),/STOP/);assert.throws(()=>informationDraft({...p,consent:'withdrawn'},'Gulabbagh'));
 });
