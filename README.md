@@ -1,5 +1,7 @@
 # HarvestSignal
 
+The real-data application lives in [production/](production/README.md). The repository root contains the original demonstration.
+
 A working research demonstration for Aryan Sinha's Bihar paddy-price project.
 
 ## Demonstrate
