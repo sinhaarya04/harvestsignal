@@ -118,7 +118,7 @@ async function collectSource(feed:Feed,region:RegionIdentity,key:string,today:st
     if (!key.trim()) throw new SourceError('Missing data.gov.in credential');
     while (check.pages.length<MAX_PAGES) {
       const response=await fetch(url+'?'+params(feed,region,offset,key),{
-        headers:HEADERS,redirect:'error',signal:AbortSignal.timeout(15000),
+        headers:HEADERS,redirect:'manual',signal:AbortSignal.timeout(15000),
       });
       if (!response.ok) {await response.body?.cancel();throw new SourceError('Provider returned HTTP '+response.status);}
       const bytes=await payload(response);
@@ -169,7 +169,7 @@ async function checkMonthly(region:RegionIdentity,today:string):Promise<MandiMon
   url.search=new URLSearchParams({report_mode:'Marketwise',commodity:'2',year,month:String(Number(month)),state:'5',district:'87',export:'false'}).toString();
   const result:MandiMonthlyCheck={url:url.href,period,complete:false,reportedMonthlyPrice:null,unit:'INR/quintal'};
   try {
-    const response=await fetch(url.href,{headers:HEADERS,redirect:'error',signal:AbortSignal.timeout(12000)});
+    const response=await fetch(url.href,{headers:HEADERS,redirect:'manual',signal:AbortSignal.timeout(12000)});
     if (!response.ok) {await response.body?.cancel(); throw new SourceError('Provider returned HTTP '+response.status);}
     const bytes=await payload(response);
     let data;
@@ -204,7 +204,7 @@ async function checkWeek(region:RegionIdentity,today:string):Promise<MandiWeekCh
   url.search=new URLSearchParams({marketId,stateId:'5',commodityId:'2',includeExcel:'false'}).toString();
   const result:MandiWeekCheck={url:url.href,complete:false,from:null,through:null,currentWindow:false,varietyQuotes:[]};
   try {
-    const response=await fetch(url.href,{headers:HEADERS,redirect:'error',signal:AbortSignal.timeout(12000)});
+    const response=await fetch(url.href,{headers:HEADERS,redirect:'manual',signal:AbortSignal.timeout(12000)});
     if(!response.ok) {await response.body?.cancel(); throw new SourceError('Provider returned HTTP '+response.status);}
     const bytes=await payload(response);
     let report;

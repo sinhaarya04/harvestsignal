@@ -26,7 +26,7 @@ function mock(t,serve) {
     }
     if (u.hostname==='api.agmarknet.gov.in') {assert(!u.searchParams.has('api-key'));return monthly(u);}
     assert.equal(u.hostname,'api.data.gov.in');
-    assert.equal(opts.redirect,'error');
+    assert.equal(opts.redirect,'manual');
     assert.equal(u.searchParams.get('api-key'),key);
     const history=u.pathname.includes('35985678');
     assert.equal(u.searchParams.get(history?'filters[District]':'filters[district]'),region.district);
@@ -72,4 +72,23 @@ test('successful empty responses are distinct from a failure, and missing creden
   assert.equal(none.status,'error');assert(none.monthly.complete);
   const result=await collectMandi(region,key);
   assert.equal(result.status,'complete');assert.deepEqual(result.rows,[]);assert(result.sources.every(s=>s.reportedTotal===0));
+});
+
+test('redirects from upstream are never followed, including on the Worker runtime', async () => {
+  const previous = globalThis.fetch;
+  const calls = [];
+  globalThis.fetch = async (input, init) => {
+    calls.push(new URL(input).hostname);
+    // Workers support manual and follow. Manual keeps the OGD key at the source.
+    assert.equal(init.redirect, 'manual');
+    return new Response(null, {status: 302, headers: {location:'https://invalid.example/next'}});
+  };
+  try {
+    const result = await collectMandi(region, key);
+    assert.equal(result.status, 'error');
+    assert.equal(calls.length, 4);
+    assert(result.sources.every(s => s.error === 'Provider returned HTTP 302'));
+    assert.equal(result.monthly.error, 'Provider returned HTTP 302');
+    assert.equal(result.lastWeek.error, 'Provider returned HTTP 302');
+  } finally { globalThis.fetch = previous; }
 });
