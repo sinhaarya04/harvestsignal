@@ -1,0 +1,556 @@
+{
+  "schema_version": 1,
+  "scope_version": "barbigha-shekhpura-10km-v1",
+  "id": "s2-20261023t050151-s2b-45ruh-20261023-0-l2a-v1",
+  "acquired_at": "2026-10-23T05:01:51.510Z",
+  "collected_at": "2026-10-25T13:53:31.444Z",
+  "source": "Copernicus Sentinel-2 L2A / Earth Search",
+  "source_items": [
+    {
+      "id": "S2B_45RUH_20261023_0_L2A",
+      "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_45RUH_20261023_0_L2A",
+      "acquired_at": "2026-10-23T05:01:51.510Z"
+    }
+  ],
+  "native_resolution_m": 10,
+  "scl_resolution_m": 20,
+  "accepted_scl_classes": [
+    4,
+    5,
+    6
+  ],
+  "coverage": {
+    "scope_km2": 564.1452865,
+    "observed_percent": 100.0,
+    "screened_percent": 99.721774,
+    "scope_pixels": 5641461,
+    "observed_pixels": 5641461,
+    "screened_pixels": 5625765,
+    "per_area": [
+      {
+        "id": "barbigha",
+        "observed_percent": 100.0,
+        "screened_percent": 99.744683,
+        "scope_pixels": 3141588,
+        "observed_pixels": 3141588,
+        "screened_pixels": 3133567
+      },
+      {
+        "id": "shekhpura",
+        "observed_percent": 100.0,
+        "screened_percent": 99.721826,
+        "scope_pixels": 3141556,
+        "observed_pixels": 3141556,
+        "screened_pixels": 3132817
+      }
+    ]
+  },
+  "selection_note": "Newest successfully screened single acquisition within the previous 45 days passing at least 99.9% observed and 90% SCL-screened coverage across the whole scope and each study area. No acquisition dates are mixed. Transparent pixels failed screening or fall outside the study scope.",
+  "tiles": [
+    {
+      "id": "r00-c00",
+      "file": "r00-c00.png",
+      "bounds_wgs84": [
+        85.6372494346339,
+        25.262983883548632,
+        85.68784255143551,
+        25.308729571593247
+      ],
+      "sha256": "62cc5ed13ecab0f21cddedc35329cc5edd38fc9c40fd2d9d55869f1a48b534cf",
+      "size_bytes": 186436,
+      "width": 512,
+      "height": 512,
+      "scope_pixels": 85988,
+      "screened_pixels": 84477
+    },
+    {
+      "id": "r00-c01",
+      "file": "r00-c01.png",
+      "bounds_wgs84": [
+        85.68784255143551,
+        25.262983883548632,
+        85.73843566823712,
+        25.308729571593247
+      ],
+      "sha256": "88f2de0bb670c1b941f54678f2fee69ba41db46bbeb9ac3de97fa15f72c5eaf4",
+      "size_bytes": 486728,
+      "width": 512,
+      "height": 512,
+      "scope_pixels": 241115,
+      "screened_pixels": 240861
+    },
+    {
+      "id": "r00-c02",
+      "file": "r00-c02.png",
+      "bounds_wgs84": [
+        85.73843566823712,
+        25.262983883548632,
+        85.78902878503872,
+        25.308729571593247
+      ],
+      "sha256": "d4b7f453e6bcffb609308feb65697acdf897f1c9e6cad150f650ded7dc9240b7",
+      "size_bytes": 481475,
+      "width": 512,
+      "height": 512,
+      "scope_pixels": 235631,
+      "screened_pixels": 235166
+    },
+    {
+      "id": "r00-c03",
+      "file": "r00-c03.png",
+      "bounds_wgs84": [
+        85.78902878503872,
+        25.262983883548632,
+        85.83962190184033,
+        25.308729571593247
+      ],
+      "sha256": "361f2904446d2b9889790fa4c841c68d81effb47d029afa5e5252135b3640564",
+      "size_bytes": 152968,
+      "width": 512,
+      "height": 512,
+      "scope_pixels": 71570,
+      "screened_pixels": 71478
+    },
+    {
+      "id": "r01-c00",
+      "file": "r01-c00.png",
+      "bounds_wgs84": [
+        85.6372494346339,
+        25.217220953078105,
+        85.68784255143551,
+        25.262983883548632
+      ],
+      "sha256": "c052c0b824d09729039b2880e403b4c645355ae013f50020c3c34e8a06291a4d",
+      "size_bytes": 505278,
+      "width": 512,
+      "height": 512,
+      "scope_pixels": 240953,
+      "screened_pixels": 238754
+    },
+    {
+      "id": "r01-c01",
+      "file": "r01-c01.png",
+      "bounds_wgs84": [
+        85.68784255143551,
+        25.217220953078105,
+        85.73843566823712,
+        25.262983883548632
+      ],
+      "sha256": "1bd911c33f30d0bc5a0946e855ac570b1e89887c1c0809f21f739419563a2f73",
+      "size_bytes": 548108,
+      "width": 512,
+      "height": 512,
+      "scope_pixels": 262144,
+      "screened_pixels": 261596
+    },
+    {
+      "id": "r01-c02",
+      "file": "r01-c02.png",
+      "bounds_wgs84": [
+        85.73843566823712,
+        25.217220953078105,
+        85.78902878503872,
+        25.262983883548632
+      ],
+      "sha256": "eedfba7272c92baedfe993f1fb845b7a3424795b5de2bfb449fc18de893a9057",
+      "size_bytes": 548469,
+      "width": 512,
+      "height": 512,
+      "scope_pixels": 262144,
+      "screened_pixels": 261985
+    },
+    {
+      "id": "r01-c03",
+      "file": "r01-c03.png",
+      "bounds_wgs84": [
+        85.78902878503872,
+        25.217220953078105,
+        85.83962190184033,
+        25.262983883548632
+      ],
+      "sha256": "88afca2e10e0414677e478ab908ba2564f21b9a1a019440e0d9f6789ccd1abe9",
+      "size_bytes": 483056,
+      "width": 512,
+      "height": 512,
+      "scope_pixels": 227029,
+      "screened_pixels": 226916
+    },
+    {
+      "id": "r01-c04",
+      "file": "r01-c04.png",
+      "bounds_wgs84": [
+        85.83962190184033,
+        25.217220953078105,
+        85.89021501864194,
+        25.262983883548632
+      ],
+      "sha256": "6b5f5d75b63172142978d4a4ff9db6003ca9ad62af91312a482c500e33dafa85",
+      "size_bytes": 106577,
+      "width": 512,
+      "height": 512,
+      "scope_pixels": 53014,
+      "screened_pixels": 51019
+    },
+    {
+      "id": "r01-c05",
+      "file": "r01-c05.png",
+      "bounds_wgs84": [
+        85.89021501864194,
+        25.217220953078105,
+        85.94021524735604,
+        25.262983883548632
+      ],
+      "sha256": "6bb997cb29ad0ae90a8fe7ce6b1a7babd4eca05862d3a8fbfe402d3cc8f6fe32",
+      "size_bytes": 1575,
+      "width": 506,
+      "height": 512,
+      "scope_pixels": 129,
+      "screened_pixels": 127
+    },
+    {
+      "id": "r02-c00",
+      "file": "r02-c00.png",
+      "bounds_wgs84": [
+        85.6372494346339,
+        25.171440802887844,
+        85.68784255143551,
+        25.217220953078105
+      ],
+      "sha256": "8fdde0a41a19a14be6bde95fa33461299c56a94d341d6d068dc41bc441b9cfa2",
+      "size_bytes": 508745,
+      "width": 512,
+      "height": 512,
+      "scope_pixels": 237226,
+      "screened_pixels": 236771
+    },
+    {
+      "id": "r02-c01",
+      "file": "r02-c01.png",
+      "bounds_wgs84": [
+        85.68784255143551,
+        25.171440802887844,
+        85.73843566823712,
+        25.217220953078105
+      ],
+      "sha256": "a2777aa75be1f617bf4c8c7f7722e9083b751a479224667f468c5264cd711946",
+      "size_bytes": 559262,
+      "width": 512,
+      "height": 512,
+      "scope_pixels": 262144,
+      "screened_pixels": 261574
+    },
+    {
+      "id": "r02-c02",
+      "file": "r02-c02.png",
+      "bounds_wgs84": [
+        85.73843566823712,
+        25.171440802887844,
+        85.78902878503872,
+        25.217220953078105
+      ],
+      "sha256": "ba861bf2aa7aa09b0a80e03671351c2caf21a69e88596465f336f71dcd501ca7",
+      "size_bytes": 539277,
+      "width": 512,
+      "height": 512,
+      "scope_pixels": 262144,
+      "screened_pixels": 261527
+    },
+    {
+      "id": "r02-c03",
+      "file": "r02-c03.png",
+      "bounds_wgs84": [
+        85.78902878503872,
+        25.171440802887844,
+        85.83962190184033,
+        25.217220953078105
+      ],
+      "sha256": "61a3d208bac609a665e9f112628b5278aec66d508579258ce4e3b9de8f329137",
+      "size_bytes": 524814,
+      "width": 512,
+      "height": 512,
+      "scope_pixels": 262144,
+      "screened_pixels": 261946
+    },
+    {
+      "id": "r02-c04",
+      "file": "r02-c04.png",
+      "bounds_wgs84": [
+        85.83962190184033,
+        25.171440802887844,
+        85.89021501864194,
+        25.217220953078105
+      ],
+      "sha256": "a0f5a7a5f93f5a10a3790c1ae1d0c985cdd1b084757d6ea366b6e8938d475a87",
+      "size_bytes": 502225,
+      "width": 512,
+      "height": 512,
+      "scope_pixels": 262144,
+      "screened_pixels": 261845
+    },
+    {
+      "id": "r02-c05",
+      "file": "r02-c05.png",
+      "bounds_wgs84": [
+        85.89021501864194,
+        25.171440802887844,
+        85.94021524735604,
+        25.217220953078105
+      ],
+      "sha256": "01ff34b0e2725680a0ed071909d33a953e9ed69c93af7a262e45fc786ecae105",
+      "size_bytes": 288216,
+      "width": 506,
+      "height": 512,
+      "scope_pixels": 143556,
+      "screened_pixels": 142997
+    },
+    {
+      "id": "r03-c00",
+      "file": "r03-c00.png",
+      "bounds_wgs84": [
+        85.6372494346339,
+        25.125643455736515,
+        85.68784255143551,
+        25.171440802887844
+      ],
+      "sha256": "70ed787259c940145713e21937e35ef736aaee67aa8b176ad982c35563d17065",
+      "size_bytes": 158354,
+      "width": 512,
+      "height": 512,
+      "scope_pixels": 75952,
+      "screened_pixels": 75808
+    },
+    {
+      "id": "r03-c01",
+      "file": "r03-c01.png",
+      "bounds_wgs84": [
+        85.68784255143551,
+        25.125643455736515,
+        85.73843566823712,
+        25.171440802887844
+      ],
+      "sha256": "4cb74e6bcb89ba61e8e099233900c05061d14446c8335098ead98bc5c6526b4b",
+      "size_bytes": 464696,
+      "width": 512,
+      "height": 512,
+      "scope_pixels": 227360,
+      "screened_pixels": 226490
+    },
+    {
+      "id": "r03-c02",
+      "file": "r03-c02.png",
+      "bounds_wgs84": [
+        85.73843566823712,
+        25.125643455736515,
+        85.78902878503872,
+        25.171440802887844
+      ],
+      "sha256": "d18c711ad55e438db473c2740b2d98afe78579f0b770d33ec5d5977f62efbcb6",
+      "size_bytes": 517629,
+      "width": 512,
+      "height": 512,
+      "scope_pixels": 260886,
+      "screened_pixels": 260022
+    },
+    {
+      "id": "r03-c03",
+      "file": "r03-c03.png",
+      "bounds_wgs84": [
+        85.78902878503872,
+        25.125643455736515,
+        85.83962190184033,
+        25.171440802887844
+      ],
+      "sha256": "b286d5141a6c17791d6b7eeaf566299714b3daea280cb94d9643d5c6ef89e8a2",
+      "size_bytes": 570113,
+      "width": 512,
+      "height": 512,
+      "scope_pixels": 262144,
+      "screened_pixels": 260811
+    },
+    {
+      "id": "r03-c04",
+      "file": "r03-c04.png",
+      "bounds_wgs84": [
+        85.83962190184033,
+        25.125643455736515,
+        85.89021501864194,
+        25.171440802887844
+      ],
+      "sha256": "af5a66e67cee0af03cd5c34b96ea05b7521cbd8a5bac570147056689a69065da",
+      "size_bytes": 570025,
+      "width": 512,
+      "height": 512,
+      "scope_pixels": 262144,
+      "screened_pixels": 261374
+    },
+    {
+      "id": "r03-c05",
+      "file": "r03-c05.png",
+      "bounds_wgs84": [
+        85.89021501864194,
+        25.125643455736515,
+        85.94021524735604,
+        25.171440802887844
+      ],
+      "sha256": "536c67791c8730f75a0d74c5267ede680bf8ef709c6d4dc257c450dfb08ee90b",
+      "size_bytes": 512781,
+      "width": 506,
+      "height": 512,
+      "scope_pixels": 250784,
+      "screened_pixels": 250008
+    },
+    {
+      "id": "r04-c02",
+      "file": "r04-c02.png",
+      "bounds_wgs84": [
+        85.73843566823712,
+        25.079828934435298,
+        85.78902878503872,
+        25.125643455736515
+      ],
+      "sha256": "ca2fa25aec6f1beac1fa6c016ab55d6d60191d7de1dffc038e5032cac4ae3e46",
+      "size_bytes": 390000,
+      "width": 512,
+      "height": 512,
+      "scope_pixels": 191694,
+      "screened_pixels": 191384
+    },
+    {
+      "id": "r04-c03",
+      "file": "r04-c03.png",
+      "bounds_wgs84": [
+        85.78902878503872,
+        25.079828934435298,
+        85.83962190184033,
+        25.125643455736515
+      ],
+      "sha256": "b1af733f3f186bd7bda2224c723e9bff59326de5d783715998c6aea4c2f55b9a",
+      "size_bytes": 535480,
+      "width": 512,
+      "height": 512,
+      "scope_pixels": 262144,
+      "screened_pixels": 261956
+    },
+    {
+      "id": "r04-c04",
+      "file": "r04-c04.png",
+      "bounds_wgs84": [
+        85.83962190184033,
+        25.079828934435298,
+        85.89021501864194,
+        25.125643455736515
+      ],
+      "sha256": "f9dc642b6166b47399da5d06a74694326bbf98c438c386638b24f3e569fc9112",
+      "size_bytes": 537411,
+      "width": 512,
+      "height": 512,
+      "scope_pixels": 262144,
+      "screened_pixels": 261574
+    },
+    {
+      "id": "r04-c05",
+      "file": "r04-c05.png",
+      "bounds_wgs84": [
+        85.89021501864194,
+        25.079828934435298,
+        85.94021524735604,
+        25.125643455736515
+      ],
+      "sha256": "5af670fe5d1c8323bea17b2d32a79d13409a1ff39ffadc241db8a816c29b1c7a",
+      "size_bytes": 428710,
+      "width": 506,
+      "height": 512,
+      "scope_pixels": 205570,
+      "screened_pixels": 205316
+    },
+    {
+      "id": "r05-c02",
+      "file": "r05-c02.png",
+      "bounds_wgs84": [
+        85.73843566823712,
+        25.0495747918526,
+        85.78902878503872,
+        25.079828934435298
+      ],
+      "sha256": "95b53353eaa3d2753f40d1cd74b0e2c56148fa4c3475cda75ced2864c796f036",
+      "size_bytes": 52454,
+      "width": 512,
+      "height": 338,
+      "scope_pixels": 23040,
+      "screened_pixels": 22968
+    },
+    {
+      "id": "r05-c03",
+      "file": "r05-c03.png",
+      "bounds_wgs84": [
+        85.78902878503872,
+        25.0495747918526,
+        85.83962190184033,
+        25.079828934435298
+      ],
+      "sha256": "3635a8775ebd0f2834f199672befea79b3dfb3d113c61a4ae9ca4edf77f569fe",
+      "size_bytes": 312483,
+      "width": 512,
+      "height": 338,
+      "scope_pixels": 147309,
+      "screened_pixels": 146934
+    },
+    {
+      "id": "r05-c04",
+      "file": "r05-c04.png",
+      "bounds_wgs84": [
+        85.83962190184033,
+        25.0495747918526,
+        85.89021501864194,
+        25.079828934435298
+      ],
+      "sha256": "b7cc137db34757fc3902de8b0ca168fc4ce232ad1eaf85983214ff77b9b725fa",
+      "size_bytes": 314675,
+      "width": 512,
+      "height": 338,
+      "scope_pixels": 151131,
+      "screened_pixels": 150818
+    },
+    {
+      "id": "r05-c05",
+      "file": "r05-c05.png",
+      "bounds_wgs84": [
+        85.89021501864194,
+        25.0495747918526,
+        85.94021524735604,
+        25.079828934435298
+      ],
+      "sha256": "188b8772b16fa89e8fec0ef395bd2fcba7faf6fc134fa04ab7406ae7849c66fd",
+      "size_bytes": 63185,
+      "width": 506,
+      "height": 338,
+      "scope_pixels": 28353,
+      "screened_pixels": 28120
+    }
+  ],
+  "scope_sha256": "f48d860cbfd1743e48defb788306350bef538e707aae85923eee9f236fcde761",
+  "attribution": "Contains modified Copernicus Sentinel data (2026); Earth Search by Element 84.",
+  "display": "Provider uint8 TCI true-colour display, nearest-neighbour reprojection. SCL 4 vegetation, 5 bare soils or built surfaces, 6 water. No quantitative reflectance correction or NDVI is inferred from these display images.",
+  "coverage_method": "Pixel-centre rasterization of exact study geometry on the native 10 m TCI grid in EPSG:32645. Observed means nonzero TCI, valid source mask and nonzero SCL. Screened means observed and SCL in 4, 5 or 6. SCL is sampled from its native 20 m grid using nearest neighbours. This is an image-usability screen, not a farm or crop accuracy score.",
+  "validation": {
+    "all_scope_pixels_tiled_exactly_once": true,
+    "png_round_trips_verified": true,
+    "web_scope_pixels": 5719730,
+    "web_screened_pixels": 5702622,
+    "web_mask_pixel_rule": "Pixel centre inside the exact scope geometry",
+    "web_crs": "EPSG:3857",
+    "web_pixel_size_m": 11.0,
+    "web_grid_width": 3066,
+    "web_grid_height": 2898,
+    "web_grid_transform": [
+      11.0,
+      0.0,
+      9533095.0,
+      0.0,
+      -11.0,
+      2913713.0
+    ],
+    "native_scope_pixels": 5641461,
+    "native_screened_pixels": 5625765
+  }
+}
