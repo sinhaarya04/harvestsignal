@@ -1,0 +1,581 @@
+{
+  "generatedAt": "2026-10-13T07:33:27.666531+00:00",
+  "regions": {
+    "gulabbagh": {
+      "scope": "25.81:87.51:2",
+      "points": [
+        {
+          "scene": "S2C_45RWJ_20261005_0_L2A",
+          "date": "2026-10-05T04:51:35.888000Z",
+          "publishedAt": "2026-10-05T09:00:46.870Z",
+          "processedAt": "2026-10-12T23:16:33.108873+00:00",
+          "ndvi": 0.6694,
+          "validPixels": 27755,
+          "totalPixels": 160000,
+          "coverage": 17.35,
+          "resolution": 10,
+          "sclResolution": 20,
+          "crs": "EPSG:32645",
+          "croplandNDVI": 0.6574,
+          "croplandPixels": 85846,
+          "validCroplandPixels": 16259,
+          "croplandCoverage": 18.94,
+          "landcover": {
+            "product": "ESA WorldCover 2021 v200",
+            "classValue": 40,
+            "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N24E087_Map.tif",
+            "citation": "https://doi.org/10.5281/zenodo.7254221"
+          },
+          "reflectance": {
+            "redScale": 0.0001,
+            "redOffset": -0.1,
+            "nirScale": 0.0001,
+            "nirOffset": -0.1
+          },
+          "assets": {
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/WJ/2026/10/S2C_45RWJ_20261005_0_L2A/B04.tif",
+            "nir": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/WJ/2026/10/S2C_45RWJ_20261005_0_L2A/B08.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/WJ/2026/10/S2C_45RWJ_20261005_0_L2A/SCL.tif"
+          }
+        },
+        {
+          "scene": "S2B_45RWJ_20261003_0_L2A",
+          "date": "2026-10-03T05:01:29.439000Z",
+          "publishedAt": "2026-10-03T10:06:21.623Z",
+          "processedAt": "2026-10-12T23:16:36.894798+00:00",
+          "ndvi": 0.766,
+          "validPixels": 31338,
+          "totalPixels": 160000,
+          "coverage": 19.59,
+          "resolution": 10,
+          "sclResolution": 20,
+          "crs": "EPSG:32645",
+          "croplandNDVI": 0.7562,
+          "croplandPixels": 85846,
+          "validCroplandPixels": 16049,
+          "croplandCoverage": 18.7,
+          "landcover": {
+            "product": "ESA WorldCover 2021 v200",
+            "classValue": 40,
+            "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N24E087_Map.tif",
+            "citation": "https://doi.org/10.5281/zenodo.7254221"
+          },
+          "reflectance": {
+            "redScale": 0.0001,
+            "redOffset": -0.1,
+            "nirScale": 0.0001,
+            "nirOffset": -0.1
+          },
+          "assets": {
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/WJ/2026/10/S2B_45RWJ_20261003_0_L2A/B04.tif",
+            "nir": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/WJ/2026/10/S2B_45RWJ_20261003_0_L2A/B08.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/WJ/2026/10/S2B_45RWJ_20261003_0_L2A/SCL.tif"
+          }
+        },
+        {
+          "scene": "S2B_45RWJ_20260930_0_L2A",
+          "date": "2026-09-30T04:51:34.053000Z",
+          "publishedAt": "2026-09-30T09:30:07.006Z",
+          "processedAt": "2026-10-12T23:16:40.039474+00:00",
+          "ndvi": 0.7371,
+          "validPixels": 16846,
+          "totalPixels": 160000,
+          "coverage": 10.53,
+          "resolution": 10,
+          "sclResolution": 20,
+          "crs": "EPSG:32645",
+          "croplandNDVI": 0.7488,
+          "croplandPixels": 85846,
+          "validCroplandPixels": 8904,
+          "croplandCoverage": 10.37,
+          "landcover": {
+            "product": "ESA WorldCover 2021 v200",
+            "classValue": 40,
+            "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N24E087_Map.tif",
+            "citation": "https://doi.org/10.5281/zenodo.7254221"
+          },
+          "reflectance": {
+            "redScale": 0.0001,
+            "redOffset": -0.1,
+            "nirScale": 0.0001,
+            "nirOffset": -0.1
+          },
+          "assets": {
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/WJ/2026/9/S2B_45RWJ_20260930_0_L2A/B04.tif",
+            "nir": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/WJ/2026/9/S2B_45RWJ_20260930_0_L2A/B08.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/WJ/2026/9/S2B_45RWJ_20260930_0_L2A/SCL.tif"
+          }
+        }
+      ],
+      "errors": [],
+      "request": "https://earth-search.aws.element84.com/v1/search?collections=sentinel-2-l2a&bbox=87.49004291332409%2C25.79203377650018%2C87.52995708667592%2C25.827966223499818&limit=30&datetime=2026-08-13T00%3A00%3A00Z%2F2026-10-12T23%3A59%3A59Z",
+      "notice": "10 m red/NIR NDVI; 20 m SCL nearest-neighbour mask retains classes 4/5. Cropland means additionally retain ESA WorldCover 2021 v200 class 40. This historical cropland map does not identify paddy or establish 2026 land use. Square is projected in the tile UTM CRS around the approximate market centre. Coverage denominators differ for all land versus mapped cropland. \u00a9 ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Dataset: https://doi.org/10.5281/zenodo.7254221"
+    },
+    "bikramganj": {
+      "scope": "25.21:84.26:2",
+      "points": [
+        {
+          "scene": "S2C_44RRN_20261011_0_L2A",
+          "date": "2026-10-11T05:11:52.301000Z",
+          "publishedAt": "2026-10-11T11:17:54.858Z",
+          "processedAt": "2026-10-12T23:16:43.835766+00:00",
+          "ndvi": 0.7135,
+          "validPixels": 16233,
+          "totalPixels": 160000,
+          "coverage": 10.15,
+          "resolution": 10,
+          "sclResolution": 20,
+          "crs": "EPSG:32644",
+          "croplandNDVI": 0.8421,
+          "croplandPixels": 110499,
+          "validCroplandPixels": 4444,
+          "croplandCoverage": 4.02,
+          "landcover": {
+            "product": "ESA WorldCover 2021 v200",
+            "classValue": 40,
+            "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N24E084_Map.tif",
+            "citation": "https://doi.org/10.5281/zenodo.7254221"
+          },
+          "reflectance": {
+            "redScale": 0.0001,
+            "redOffset": -0.1,
+            "nirScale": 0.0001,
+            "nirOffset": -0.1
+          },
+          "assets": {
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/44/R/RN/2026/10/S2C_44RRN_20261011_0_L2A/B04.tif",
+            "nir": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/44/R/RN/2026/10/S2C_44RRN_20261011_0_L2A/B08.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/44/R/RN/2026/10/S2C_44RRN_20261011_0_L2A/SCL.tif"
+          }
+        },
+        {
+          "scene": "S2C_45RTH_20261011_0_L2A",
+          "date": "2026-10-11T05:11:51.693000Z",
+          "publishedAt": "2026-10-11T11:15:24.575Z",
+          "processedAt": "2026-10-12T23:16:46.884369+00:00",
+          "ndvi": 0.717,
+          "validPixels": 15833,
+          "totalPixels": 160000,
+          "coverage": 9.9,
+          "resolution": 10,
+          "sclResolution": 20,
+          "crs": "EPSG:32645",
+          "croplandNDVI": 0.8464,
+          "croplandPixels": 110206,
+          "validCroplandPixels": 4364,
+          "croplandCoverage": 3.96,
+          "landcover": {
+            "product": "ESA WorldCover 2021 v200",
+            "classValue": 40,
+            "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N24E084_Map.tif",
+            "citation": "https://doi.org/10.5281/zenodo.7254221"
+          },
+          "reflectance": {
+            "redScale": 0.0001,
+            "redOffset": -0.1,
+            "nirScale": 0.0001,
+            "nirOffset": -0.1
+          },
+          "assets": {
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/TH/2026/10/S2C_45RTH_20261011_0_L2A/B04.tif",
+            "nir": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/TH/2026/10/S2C_45RTH_20261011_0_L2A/B08.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/TH/2026/10/S2C_45RTH_20261011_0_L2A/SCL.tif"
+          }
+        },
+        {
+          "scene": "S2A_44RRN_20261003_1_L2A",
+          "date": "2026-10-03T05:12:04.023000Z",
+          "publishedAt": "2026-10-03T11:36:06.494Z",
+          "processedAt": "2026-10-12T23:16:50.517228+00:00",
+          "ndvi": 0.7678,
+          "validPixels": 26670,
+          "totalPixels": 160000,
+          "coverage": 16.67,
+          "resolution": 10,
+          "sclResolution": 20,
+          "crs": "EPSG:32644",
+          "croplandNDVI": 0.8777,
+          "croplandPixels": 110499,
+          "validCroplandPixels": 5015,
+          "croplandCoverage": 4.54,
+          "landcover": {
+            "product": "ESA WorldCover 2021 v200",
+            "classValue": 40,
+            "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N24E084_Map.tif",
+            "citation": "https://doi.org/10.5281/zenodo.7254221"
+          },
+          "reflectance": {
+            "redScale": 0.0001,
+            "redOffset": -0.1,
+            "nirScale": 0.0001,
+            "nirOffset": -0.1
+          },
+          "assets": {
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/44/R/RN/2026/10/S2A_44RRN_20261003_1_L2A/B04.tif",
+            "nir": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/44/R/RN/2026/10/S2A_44RRN_20261003_1_L2A/B08.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/44/R/RN/2026/10/S2A_44RRN_20261003_1_L2A/SCL.tif"
+          }
+        }
+      ],
+      "errors": [
+        {
+          "scene": "S2C_44RRP_20261011_0_L2A",
+          "error": "Study square crosses the tile boundary; a mosaic is required."
+        },
+        {
+          "scene": "S2C_45RTJ_20261011_0_L2A",
+          "error": "Study square crosses the tile boundary; a mosaic is required."
+        },
+        {
+          "scene": "S2B_44RRP_20261006_0_L2A",
+          "error": "Study square crosses the tile boundary; a mosaic is required."
+        },
+        {
+          "scene": "S2B_45RTJ_20261006_0_L2A",
+          "error": "Study square crosses the tile boundary; a mosaic is required."
+        }
+      ],
+      "request": "https://earth-search.aws.element84.com/v1/search?collections=sentinel-2-l2a&bbox=84.24014239362873%2C25.192033776500182%2C84.27985760637128%2C25.22796622349982&limit=30&datetime=2026-08-13T00%3A00%3A00Z%2F2026-10-12T23%3A59%3A59Z",
+      "notice": "10 m red/NIR NDVI; 20 m SCL nearest-neighbour mask retains classes 4/5. Cropland means additionally retain ESA WorldCover 2021 v200 class 40. This historical cropland map does not identify paddy or establish 2026 land use. Square is projected in the tile UTM CRS around the approximate market centre. Coverage denominators differ for all land versus mapped cropland. \u00a9 ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Dataset: https://doi.org/10.5281/zenodo.7254221"
+    },
+    "bihar-sharif": {
+      "scope": "25.2:85.52:2",
+      "points": [
+        {
+          "scene": "S2A_45RUH_20261010_0_L2A",
+          "date": "2026-10-10T05:02:03.757000Z",
+          "publishedAt": "2026-10-10T11:15:00.479Z",
+          "processedAt": "2026-10-12T23:16:54.189369+00:00",
+          "ndvi": 0.719,
+          "validPixels": 58462,
+          "totalPixels": 160000,
+          "coverage": 36.54,
+          "resolution": 10,
+          "sclResolution": 20,
+          "crs": "EPSG:32645",
+          "croplandNDVI": 0.8529,
+          "croplandPixels": 36137,
+          "validCroplandPixels": 2463,
+          "croplandCoverage": 6.82,
+          "landcover": {
+            "product": "ESA WorldCover 2021 v200",
+            "classValue": 40,
+            "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N24E084_Map.tif",
+            "citation": "https://doi.org/10.5281/zenodo.7254221"
+          },
+          "reflectance": {
+            "redScale": 0.0001,
+            "redOffset": -0.1,
+            "nirScale": 0.0001,
+            "nirOffset": -0.1
+          },
+          "assets": {
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/UH/2026/10/S2A_45RUH_20261010_0_L2A/B04.tif",
+            "nir": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/UH/2026/10/S2A_45RUH_20261010_0_L2A/B08.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/UH/2026/10/S2A_45RUH_20261010_0_L2A/SCL.tif"
+          }
+        },
+        {
+          "scene": "S2B_45RUH_20261003_0_L2A",
+          "date": "2026-10-03T05:01:51.202000Z",
+          "publishedAt": "2026-10-03T09:58:28.045Z",
+          "processedAt": "2026-10-12T23:16:57.791013+00:00",
+          "ndvi": 0.5324,
+          "validPixels": 65544,
+          "totalPixels": 160000,
+          "coverage": 40.97,
+          "resolution": 10,
+          "sclResolution": 20,
+          "crs": "EPSG:32645",
+          "croplandNDVI": 0.7322,
+          "croplandPixels": 36137,
+          "validCroplandPixels": 8502,
+          "croplandCoverage": 23.53,
+          "landcover": {
+            "product": "ESA WorldCover 2021 v200",
+            "classValue": 40,
+            "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N24E084_Map.tif",
+            "citation": "https://doi.org/10.5281/zenodo.7254221"
+          },
+          "reflectance": {
+            "redScale": 0.0001,
+            "redOffset": -0.1,
+            "nirScale": 0.0001,
+            "nirOffset": -0.1
+          },
+          "assets": {
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/UH/2026/10/S2B_45RUH_20261003_0_L2A/B04.tif",
+            "nir": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/UH/2026/10/S2B_45RUH_20261003_0_L2A/B08.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/UH/2026/10/S2B_45RUH_20261003_0_L2A/SCL.tif"
+          }
+        },
+        {
+          "scene": "S2C_45RUH_20260928_0_L2A",
+          "date": "2026-09-28T05:01:52.591000Z",
+          "publishedAt": "2026-09-28T09:18:17.755Z",
+          "processedAt": "2026-10-12T23:17:00.904851+00:00",
+          "ndvi": 0.5451,
+          "validPixels": 73658,
+          "totalPixels": 160000,
+          "coverage": 46.04,
+          "resolution": 10,
+          "sclResolution": 20,
+          "crs": "EPSG:32645",
+          "croplandNDVI": 0.7282,
+          "croplandPixels": 36137,
+          "validCroplandPixels": 5964,
+          "croplandCoverage": 16.5,
+          "landcover": {
+            "product": "ESA WorldCover 2021 v200",
+            "classValue": 40,
+            "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N24E084_Map.tif",
+            "citation": "https://doi.org/10.5281/zenodo.7254221"
+          },
+          "reflectance": {
+            "redScale": 0.0001,
+            "redOffset": -0.1,
+            "nirScale": 0.0001,
+            "nirOffset": -0.1
+          },
+          "assets": {
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/UH/2026/9/S2C_45RUH_20260928_0_L2A/B04.tif",
+            "nir": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/UH/2026/9/S2C_45RUH_20260928_0_L2A/B08.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/UH/2026/9/S2C_45RUH_20260928_0_L2A/SCL.tif"
+          }
+        }
+      ],
+      "errors": [],
+      "request": "https://earth-search.aws.element84.com/v1/search?collections=sentinel-2-l2a&bbox=85.50014402481573%2C25.18203377650018%2C85.53985597518427%2C25.21796622349982&limit=30&datetime=2026-08-13T00%3A00%3A00Z%2F2026-10-12T23%3A59%3A59Z",
+      "notice": "10 m red/NIR NDVI; 20 m SCL nearest-neighbour mask retains classes 4/5. Cropland means additionally retain ESA WorldCover 2021 v200 class 40. This historical cropland map does not identify paddy or establish 2026 land use. Square is projected in the tile UTM CRS around the approximate market centre. Coverage denominators differ for all land versus mapped cropland. \u00a9 ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Dataset: https://doi.org/10.5281/zenodo.7254221"
+    },
+    "barbigha": {
+      "scope": "25.21839:85.73651:2",
+      "points": [
+        {
+          "scene": "S2A_45RUH_20261010_0_L2A",
+          "date": "2026-10-10T05:02:03.757000Z",
+          "publishedAt": "2026-10-10T11:15:00.479Z",
+          "processedAt": "2026-10-13T07:33:43.529272+00:00",
+          "ndvi": 0.7771,
+          "validPixels": 10346,
+          "totalPixels": 160000,
+          "coverage": 6.47,
+          "resolution": 10,
+          "sclResolution": 20,
+          "crs": "EPSG:32645",
+          "croplandNDVI": 0.7752,
+          "croplandPixels": 106203,
+          "validCroplandPixels": 2456,
+          "croplandCoverage": 2.31,
+          "landcover": {
+            "product": "ESA WorldCover 2021 v200",
+            "classValue": 40,
+            "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N24E084_Map.tif",
+            "citation": "https://doi.org/10.5281/zenodo.7254221"
+          },
+          "reflectance": {
+            "redScale": 0.0001,
+            "redOffset": -0.1,
+            "nirScale": 0.0001,
+            "nirOffset": -0.1
+          },
+          "assets": {
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/UH/2026/10/S2A_45RUH_20261010_0_L2A/B04.tif",
+            "nir": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/UH/2026/10/S2A_45RUH_20261010_0_L2A/B08.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/UH/2026/10/S2A_45RUH_20261010_0_L2A/SCL.tif"
+          }
+        },
+        {
+          "scene": "S2B_45RUH_20261003_0_L2A",
+          "date": "2026-10-03T05:01:51.202000Z",
+          "publishedAt": "2026-10-03T09:58:28.045Z",
+          "processedAt": "2026-10-13T07:33:57.032857+00:00",
+          "ndvi": 0.7066,
+          "validPixels": 36534,
+          "totalPixels": 160000,
+          "coverage": 22.83,
+          "resolution": 10,
+          "sclResolution": 20,
+          "crs": "EPSG:32645",
+          "croplandNDVI": 0.7511,
+          "croplandPixels": 106203,
+          "validCroplandPixels": 17966,
+          "croplandCoverage": 16.92,
+          "landcover": {
+            "product": "ESA WorldCover 2021 v200",
+            "classValue": 40,
+            "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N24E084_Map.tif",
+            "citation": "https://doi.org/10.5281/zenodo.7254221"
+          },
+          "reflectance": {
+            "redScale": 0.0001,
+            "redOffset": -0.1,
+            "nirScale": 0.0001,
+            "nirOffset": -0.1
+          },
+          "assets": {
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/UH/2026/10/S2B_45RUH_20261003_0_L2A/B04.tif",
+            "nir": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/UH/2026/10/S2B_45RUH_20261003_0_L2A/B08.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/UH/2026/10/S2B_45RUH_20261003_0_L2A/SCL.tif"
+          }
+        },
+        {
+          "scene": "S2C_45RUH_20260928_0_L2A",
+          "date": "2026-09-28T05:01:52.591000Z",
+          "publishedAt": "2026-09-28T09:18:17.755Z",
+          "processedAt": "2026-10-13T07:34:06.357167+00:00",
+          "ndvi": 0.5882,
+          "validPixels": 19602,
+          "totalPixels": 160000,
+          "coverage": 12.25,
+          "resolution": 10,
+          "sclResolution": 20,
+          "crs": "EPSG:32645",
+          "croplandNDVI": 0.6283,
+          "croplandPixels": 106203,
+          "validCroplandPixels": 3146,
+          "croplandCoverage": 2.96,
+          "landcover": {
+            "product": "ESA WorldCover 2021 v200",
+            "classValue": 40,
+            "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N24E084_Map.tif",
+            "citation": "https://doi.org/10.5281/zenodo.7254221"
+          },
+          "reflectance": {
+            "redScale": 0.0001,
+            "redOffset": -0.1,
+            "nirScale": 0.0001,
+            "nirOffset": -0.1
+          },
+          "assets": {
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/UH/2026/9/S2C_45RUH_20260928_0_L2A/B04.tif",
+            "nir": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/UH/2026/9/S2C_45RUH_20260928_0_L2A/B08.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/UH/2026/9/S2C_45RUH_20260928_0_L2A/SCL.tif"
+          }
+        }
+      ],
+      "errors": [
+        {
+          "scene": "S2A_45RUJ_20261010_0_L2A",
+          "error": "Study square crosses the tile boundary; a mosaic is required."
+        },
+        {
+          "scene": "S2B_45RUJ_20261003_0_L2A",
+          "error": "Study square crosses the tile boundary; a mosaic is required."
+        }
+      ],
+      "request": "https://earth-search.aws.element84.com/v1/search?collections=sentinel-2-l2a&bbox=85.71665102438932%2C25.20042377650018%2C85.75636897561067%2C25.23635622349982&limit=30&datetime=2026-08-14T00%3A00%3A00Z%2F2026-10-13T23%3A59%3A59Z",
+      "notice": "10 m red/NIR NDVI; 20 m SCL nearest-neighbour mask retains classes 4/5. Cropland means additionally retain ESA WorldCover 2021 v200 class 40. This historical cropland map does not identify paddy or establish 2026 land use. Square is projected in the tile UTM CRS around the approximate market centre. Coverage denominators differ for all land versus mapped cropland. \u00a9 ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Dataset: https://doi.org/10.5281/zenodo.7254221"
+    },
+    "shekhpura": {
+      "scope": "25.13994:85.84096:2",
+      "points": [
+        {
+          "scene": "S2A_45RUH_20261010_0_L2A",
+          "date": "2026-10-10T05:02:03.757000Z",
+          "publishedAt": "2026-10-10T11:15:00.479Z",
+          "processedAt": "2026-10-13T07:34:10.802888+00:00",
+          "ndvi": null,
+          "validPixels": 0,
+          "totalPixels": 160000,
+          "coverage": 0.0,
+          "resolution": 10,
+          "sclResolution": 20,
+          "crs": "EPSG:32645",
+          "croplandNDVI": null,
+          "croplandPixels": 100521,
+          "validCroplandPixels": 0,
+          "croplandCoverage": 0.0,
+          "landcover": {
+            "product": "ESA WorldCover 2021 v200",
+            "classValue": 40,
+            "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N24E084_Map.tif",
+            "citation": "https://doi.org/10.5281/zenodo.7254221"
+          },
+          "reflectance": {
+            "redScale": 0.0001,
+            "redOffset": -0.1,
+            "nirScale": 0.0001,
+            "nirOffset": -0.1
+          },
+          "assets": {
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/UH/2026/10/S2A_45RUH_20261010_0_L2A/B04.tif",
+            "nir": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/UH/2026/10/S2A_45RUH_20261010_0_L2A/B08.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/UH/2026/10/S2A_45RUH_20261010_0_L2A/SCL.tif"
+          }
+        },
+        {
+          "scene": "S2B_45RUH_20261003_0_L2A",
+          "date": "2026-10-03T05:01:51.202000Z",
+          "publishedAt": "2026-10-03T09:58:28.045Z",
+          "processedAt": "2026-10-13T07:34:14.201612+00:00",
+          "ndvi": 0.6486,
+          "validPixels": 29056,
+          "totalPixels": 160000,
+          "coverage": 18.16,
+          "resolution": 10,
+          "sclResolution": 20,
+          "crs": "EPSG:32645",
+          "croplandNDVI": 0.7888,
+          "croplandPixels": 100521,
+          "validCroplandPixels": 4941,
+          "croplandCoverage": 4.92,
+          "landcover": {
+            "product": "ESA WorldCover 2021 v200",
+            "classValue": 40,
+            "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N24E084_Map.tif",
+            "citation": "https://doi.org/10.5281/zenodo.7254221"
+          },
+          "reflectance": {
+            "redScale": 0.0001,
+            "redOffset": -0.1,
+            "nirScale": 0.0001,
+            "nirOffset": -0.1
+          },
+          "assets": {
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/UH/2026/10/S2B_45RUH_20261003_0_L2A/B04.tif",
+            "nir": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/UH/2026/10/S2B_45RUH_20261003_0_L2A/B08.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/UH/2026/10/S2B_45RUH_20261003_0_L2A/SCL.tif"
+          }
+        },
+        {
+          "scene": "S2C_45RUH_20260928_0_L2A",
+          "date": "2026-09-28T05:01:52.591000Z",
+          "publishedAt": "2026-09-28T09:18:17.755Z",
+          "processedAt": "2026-10-13T07:34:18.125496+00:00",
+          "ndvi": 0.5831,
+          "validPixels": 24638,
+          "totalPixels": 160000,
+          "coverage": 15.4,
+          "resolution": 10,
+          "sclResolution": 20,
+          "crs": "EPSG:32645",
+          "croplandNDVI": 0.7221,
+          "croplandPixels": 100521,
+          "validCroplandPixels": 2512,
+          "croplandCoverage": 2.5,
+          "landcover": {
+            "product": "ESA WorldCover 2021 v200",
+            "classValue": 40,
+            "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N24E084_Map.tif",
+            "citation": "https://doi.org/10.5281/zenodo.7254221"
+          },
+          "reflectance": {
+            "redScale": 0.0001,
+            "redOffset": -0.1,
+            "nirScale": 0.0001,
+            "nirOffset": -0.1
+          },
+          "assets": {
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/UH/2026/9/S2C_45RUH_20260928_0_L2A/B04.tif",
+            "nir": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/UH/2026/9/S2C_45RUH_20260928_0_L2A/B08.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/UH/2026/9/S2C_45RUH_20260928_0_L2A/SCL.tif"
+          }
+        }
+      ],
+      "errors": [],
+      "request": "https://earth-search.aws.element84.com/v1/search?collections=sentinel-2-l2a&bbox=85.82111380337494%2C25.12197377650018%2C85.86080619662505%2C25.15790622349982&limit=30&datetime=2026-08-14T00%3A00%3A00Z%2F2026-10-13T23%3A59%3A59Z",
+      "notice": "10 m red/NIR NDVI; 20 m SCL nearest-neighbour mask retains classes 4/5. Cropland means additionally retain ESA WorldCover 2021 v200 class 40. This historical cropland map does not identify paddy or establish 2026 land use. Square is projected in the tile UTM CRS around the approximate market centre. Coverage denominators differ for all land versus mapped cropland. \u00a9 ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Dataset: https://doi.org/10.5281/zenodo.7254221"
+    }
+  }
+}
