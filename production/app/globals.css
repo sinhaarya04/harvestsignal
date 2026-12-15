@@ -1,0 +1,5 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "../vendor/shadcn-tailwind-4.13.0.css";
+:root{--background:#f4f7f8;--foreground:#19352f;--primary:#087f63;--primary-foreground:#fff;--border:#e1e8e9;--card:#fff;--muted:#eef3f3;--radius:.65rem}
+*{box-sizing:border-box}body{margin:0;background:var(--background);color:var(--foreground);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;line-height:1.5}button,input,select{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:wait;opacity:.6}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #65baac;outline-offset:3px}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,2.5vw,36px);font-weight:650;letter-spacing:-1.2px;line-height:1.2}h2{font-size:20px;font-weight:650;letter-spacing:-.35px;line-height:1.4}h3{font-size:15px;font-weight:600}small{font-size:12px}svg{flex-shrink:0}

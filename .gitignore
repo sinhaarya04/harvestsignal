@@ -81,3 +81,8 @@ tsconfig.tsbuildinfo
 .sites-runtime
 dist
 !.env.example
+
+# Track the portable production binding names.
+!production/.openai/
+production/.openai/*
+!production/.openai/hosting.json
